@@ -1,0 +1,15 @@
+# Lives on the rebuild branch as .github/workflows/relay.yml.
+# A push to rebuild starts the main Pages workflow, so every deploy runs from main.
+name: Relay
+on:
+  push:
+    branches: [rebuild]
+permissions:
+  actions: write
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
