@@ -2482,8 +2482,8 @@ window.addEventListener("error",function(e){
 <nav class="tabbar" id="tabbar" aria-label="Sections"></nav>
 <script id="app-script">
 (function(){
-var __BUILD_DATE="2026-10-18";
-var __RULES_CHECKED="2026-10-11";
+var __BUILD_DATE="2026-12-13";
+var __RULES_CHECKED="2026-12-13";
 var __FIG_FILES=1;
 var SOURCES={
  CFR107:{n:"14 CFR Part 107",u:"https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107",v:"eCFR current",d:"2026-10-11",s:"CURRENT"},
@@ -2501,6 +2501,8 @@ var SOURCES={
  ADV0626:{n:"FAA Airman Testing Community Advisory, Jun 2026",u:"https://www.faa.gov/training_testing/testing/June_2026_Edition.pdf",v:"Jun 2026",d:"2026-09-02",s:"CURRENT"},
  ADV0826:{n:"FAA Airman Testing Community Advisory, Aug 2026",u:"https://www.faa.gov/training_testing/testing/August_2026_ATCA.pdf",v:"Aug 2026",d:"2026-10-10",s:"CURRENT"},
  ADV0926:{n:"FAA Airman Testing Community Advisory, Sep 2026 Special Edition",u:"https://www.faa.gov/training_testing/testing/September_2026_Special_Edition.pdf",v:"Sep 2026",d:"2026-10-10",s:"CURRENT"},
+ ADV1026:{n:"FAA Airman Testing Community Advisory, Oct 2026",u:"https://www.faa.gov/training_testing/testing/ATCA_October_2026.pdf",v:"Oct 2026",d:"2026-12-13",s:"CURRENT"},
+ ADV1126:{n:"FAA Airman Testing Community Advisory, Nov 2026 Special Edition",u:"https://www.faa.gov/training_testing/testing/November_2026_Special_Edition_ATCA.pdf",v:"Nov 2026",d:"2026-12-13",s:"CURRENT"},
  AKTS:{n:"Airman Knowledge Testing Supplement FAA-CT-8080-2H (2018)",u:"https://www.faa.gov/sites/faa.gov/files/training_testing/testing/supplements/sport_rec_private_akts.pdf",v:"2018",d:"2026-10-11",s:"CURRENT"},
  MISSED:{n:"FAA Frequently Missed ACS Codes, Q2 CY2025",u:"https://www.faa.gov/data_research/aviation_data_statistics/test_statistics/frequently_missed_acs_codes_fy_2025_2q.pdf",v:"Q2 2025",d:"2026-10-11",s:"CURRENT"},
  STATS:{n:"FAA Airman Knowledge Test statistics",u:"https://www.faa.gov/data_research/aviation_data_statistics/test_statistics",v:"CY2025",d:"2026-10-11",s:"CURRENT"},
@@ -4797,7 +4799,7 @@ function vVisual(){
   }
   h+='</div>';
   h+='<div class="call slatec"><span class="stamp">Why this exists</span><h3>Charts are now the part you cannot memorize</h3>';
-  h+='<p>From 26 October the exam puts chart images on screen that are not in the printed supplement. That means the skill being tested is reading a sectional you have never seen, which is a visual skill, not a recall one. The first four diagrams here are the ones that matter most for that.</p></div>';
+  h+='<p>Since 26 October 2026 the exam has put chart images on screen that are not in the printed supplement. That means the skill being tested is reading a sectional you have never seen, which is a visual skill, not a recall one. The first four diagrams here are the ones that matter most for that.</p></div>';
   h+='</div>';
   return h;
  }
@@ -4889,8 +4891,9 @@ var MODULES=[
  {h:"What is weighted how",p:["The blueprint changed on <b>29 September 2025</b>. The FAA declared the old ACS-10B blueprint obsolete. Almost every prep course online still teaches the old distribution."],
   tbl:{h:["Area","Now","Of 60","Old"],r:[["Regulations","<b>48%</b>","<b>29</b>","15 to 25%"],["Operations","25%","15","35 to 45%"],["Airspace","20%","12","15 to 25%"],["Weather","5%","3","11 to 16%"],["Loading & Perf","2%","1","7 to 11%"]]},
   p2:["Regulations alone is 29 of the 42 answers you need. It is pure memorization with no judgement involved. That is where your first five days go."]},
- {h:"The one date that matters",p:["From <b>26 October 2026</b>, UAG questions carry chart images embedded in the question, pulled from current sectionals. The FAA first announced 27 October, then corrected it to 26 October in the August 2026 Airman Testing Community Advisory. The FAA states these images <b>cannot be previewed</b>. Before that date the chart figures are a finite known set. After it, they are not.",
-  "If your test date is flexible, sit it before 26 October 2026. If it is on or after, the Chart Lab and Chart Challenge are built for exactly this."]}
+ {h:"The format change that matters",p:["Since <b>26 October 2026</b>, UAG questions have carried chart images embedded in the question, taken from current FAA charts and not printed in the supplement booklet (Airman Testing Community Advisory, October 2026). The FAA states these images <b>cannot be previewed</b>, so the chart figures are no longer a finite known set. You still get the printed supplement until the FAA sets a date to remove it.",
+  "That makes chart reading a skill you practice, not a set of pictures you memorize. The Chart Lab and Chart Challenge are built for exactly this.",
+  "One more date: the FAA testing system moves to a new PSI platform on <b>26 January 2027</b>. There is no scheduling or testing from 23 to 25 January 2027, and appointments already booked move over automatically (Airman Testing Community Advisory, November 2026 Special Edition)."]}
 ]},
 {id:"M1",n:"Regulations: the numbers",area:"I",mins:45,body:[
  {h:"Operating limits",keys:[["Maximum altitude","400 ft AGL"],["Above a structure","400 ft above its top, within a 400 ft radius"],["Maximum groundspeed","100 mph / 87 kt"],["Minimum flight visibility","3 statute miles"],["Below clouds","500 ft"],["Horizontal from clouds","2,000 ft"]],
@@ -5520,7 +5523,7 @@ function figGallery(){
  for(var i=0;i<order.length;i++){var n=order[i],f=FIGS[n];if(!f)continue;
   h+='<button type="button" class="figtile" data-fig="'+n+'" aria-label="Open Figure '+n+', '+esc(f.t)+'">'+(figAvail(n)?'<img'+' src="'+figUrl(n)+'" alt="" loading="lazy">':'<span class="figmiss2">PDF only</span>')+'<span>'+(n.charAt(0)==="L"?"Legend "+n.slice(1):"Fig "+n)+'</span></button>';}
  h+='</div>';
- h+='<p class="mut">Source: <a href="'+SOURCES.AKTS.u+'" target="_blank" rel="noopener">FAA-CT-8080-2H</a>, 2018 edition, still the current remote pilot supplement per the FAA testing page. From 26 October 2026 the test also shows images that are not in this booklet; the reading skills are the same.</p>';
+ h+='<p class="mut">Source: <a href="'+SOURCES.AKTS.u+'" target="_blank" rel="noopener">FAA-CT-8080-2H</a>, 2018 edition, still the current remote pilot supplement per the FAA testing page. Since 26 October 2026 the test also shows images that are not in this booklet; the reading skills are the same.</p>';
  return h;
 }
 /* ============================================================
@@ -5585,7 +5588,7 @@ function lkcFigName(n){return n.charAt(0)==="L"?"Legend "+n.slice(1):"Figure "+n
 function chartLabBody(){
  var sec=st.chartSec||"figs";if(!lkcFind(LKC_SECS.map(function(s){return {k:s.v}}),sec))sec="figs";
  var h='<div class="lkc" data-lkcsec="'+sec+'">';
- var why='<p>From 26 October 2026 chart images are embedded in questions and cannot be previewed. So this teaches a <b>procedure</b> you can run on a chart you have never seen.</p>';
+ var why='<p>Since 26 October 2026 chart images have been embedded in questions and cannot be previewed. So this teaches a <b>procedure</b> you can run on a chart you have never seen.</p>';
  /* phones: the note follows the workstation as a disclosure (see p107-lab-c.css) */
  if(lkPhone())h+=lkcDisc("why","Why this module is different: you cannot memorize the figures any more",why,"lkc-why");
  else h+='<div class="lkc-why"><span class="stamp">Why this module is different</span><h3>You cannot memorize the figures any more</h3>'+why+'</div>';
@@ -5635,7 +5638,7 @@ function lkcFigs(){
  /* side panel; phones: the callout list and legend first, the notes in one disclosure */
  var about='<p class="lkc-p">Every sectional excerpt and weather figure from the FAA testing supplement, the booklet handed to you at the test centre. Public domain. Tap any one to zoom; open the legend beside it.</p>';
  var help='<p class="lkc-help" id="lkc-help">Pinch or double-tap to zoom, then drag to pan; at fit size a swipe scrolls the page, and Fit returns there. With a mouse: scroll or + and − to zoom, drag to pan. Keys: + − 0 and the arrows.</p>';
- var src='<p class="mut lkc-p">Source: <a href="'+SOURCES.AKTS.u+'" target="_blank" rel="noopener">FAA-CT-8080-2H</a>, 2018 edition, still the current remote pilot supplement per the FAA testing page. From 26 October 2026 the test also shows images that are not in this booklet; the reading skills are the same.</p>';
+ var src='<p class="mut lkc-p">Source: <a href="'+SOURCES.AKTS.u+'" target="_blank" rel="noopener">FAA-CT-8080-2H</a>, 2018 edition, still the current remote pilot supplement per the FAA testing page. Since 26 October 2026 the test also shows images that are not in this booklet; the reading skills are the same.</p>';
  var list='';
  if(calls.length){
   list+='<h4 class="lkc-h4">On this figure</h4><div class="lk-keys lkc-calls">';
@@ -5962,7 +5965,7 @@ function vPractice(){
   var cls=pc===null?"n":(pc>=a.floor?"g":"r");
   h+='<button class="mode area-'+a.id+'" data-drill="'+a.id+'"><span class="sc '+cls+'">'+(pc===null?"not started":pc+"%")+'</span><span class="badge">'+a.wt+'% of exam · floor '+a.floor+'%</span><h4>'+esc(a.name)+'</h4><p>Static items plus generated variants.</p></button>';}
  h+='<button class="mode area-II" data-drill="figs"><span class="badge">Real chart figures · new test format</span><h4>Image-based questions</h4><p>'+QB.filter(function(r){return r[6]===0&&r[9]}).length+' questions on the actual FAA sectional and weather figures, shown on screen the way the test now shows them.</p></button>';
- h+='<button class="mode area-II c26mode" data-drill="chart26"><span class="badge">New format from 26 Oct 2026 · Observe, interpret, decide, explain</span><h4>2026 Chart Image Practice</h4><p>Read a real FAA chart excerpt before the question appears, answer the reading and the decision it leads to, then see every choice explained with the rule. Up to '+C26_MAX+' questions on one to three charts.</p></button>';
+ h+='<button class="mode area-II c26mode" data-drill="chart26"><span class="badge">Test format since 26 Oct 2026 · Observe, interpret, decide, explain</span><h4>2026 Chart Image Practice</h4><p>Read a real FAA chart excerpt before the question appears, answer the reading and the decision it leads to, then see every choice explained with the rule. Up to '+C26_MAX+' questions on one to three charts.</p></button>';
  h+='<button class="mode" data-drill="cram"><span class="badge">Final 72 hours &middot; '+(st.fullBank?'up to 40':SET_CAP)+' questions</span><h4>Cram set</h4><p>Your misses, your confident errors, overdue reviews, Subpart D, then fresh numeric and chart items. Built for the last three days, usable any time.</p></button>';
  h+='<button class="mode" data-drill="mixed"><span class="badge">25 questions</span><h4>Mixed transfer</h4><p>All areas interleaved. Interleaving beats blocked practice for retention.</p></button>';
  h+='</div></div>';
@@ -6187,7 +6190,7 @@ function c26Head(q,revealed){
   h+='<div class="c26obs"><span class="rl2">Observe · Figure '+k+(f.t?' · '+esc(f.t):'')+'</span><p>Open the chart and find these before you read the question. On the real test the image is on screen with the question, so this is the habit to build.</p><ul>';
   for(i=0;i<C26[k].find.length;i++)h+='<li>'+C26[k].find[i]+'</li>';
   h+='</ul><button type="button" class="btn sm" data-fig="'+k+'">Open Figure '+k+'</button>';
-  h+='<details class="c26what"><summary>What changes on 26 October 2026, and what is not known</summary><p><b>Confirmed by the FAA</b> (Airman Testing Community Advisory, September 2026 Special Edition, and the Airman Knowledge Testing Matrix revised 25 Sep 2026): from 26 October 2026 the UAG test adds image-based questions whose images are not in the testing supplement, taken from current Sectional, Instrument Approach and Low Altitude Enroute charts; the sample captions name the chart and the dates it is valid; those questions cannot be previewed; the supplement booklet stays in use until a removal date is set; 60 scored questions, 2 hours, 70 percent to pass, with unscored validation questions possible on any exam.</p><p><b>Not published</b>: how many image questions a test carries, which charts or areas are used, and whether the printed figures in this practice will appear on your test. This practice uses the official supplement pages (FAA-CT-8080-2H, 2018) because they are the only chart questions the FAA publishes; the procedure is what transfers to a chart you have never seen.</p></details></div>';
+  h+='<details class="c26what"><summary>What changed on 26 October 2026, and what is not known</summary><p><b>Confirmed by the FAA</b> (Airman Testing Community Advisories of September, October and November 2026, and the Airman Knowledge Testing Matrix revised 25 Sep 2026): since 26 October 2026 the UAG test has had image-based questions whose images are not in the testing supplement, taken from current Sectional, Instrument Approach and Low Altitude Enroute charts; the sample captions name the chart and the dates it is valid; those questions cannot be previewed; the supplement booklet stays in use until a removal date is set; 60 scored questions, 2 hours, 70 percent to pass, with unscored validation questions possible on any exam; where a question needs a measuring tool, the test provides one.</p><p><b>Not published</b>: how the on screen measuring tools work, how many image questions a test carries, which charts or areas are used, and whether the printed figures in this practice will appear on your test. This practice uses the official supplement pages (FAA-CT-8080-2H, 2018) because they are the only chart questions the FAA publishes; the procedure is what transfers to a chart you have never seen.</p></details></div>';
  }
  return h;
 }
@@ -6238,8 +6241,12 @@ function vChanges(){
  h+='<p>If a video was published before a row below, assume its coverage of that row is wrong. A 2019 video explaining that night flight needs a waiver was correct when it was made and is wrong now. Nothing on this page is about whether a source is good. It is only about whether it is current.</p></div>';
 
  var R=[
+  ["26 Jan 2027","PSI testing platform",
+   "The FAA knowledge testing system moves to a new PSI platform. No scheduling or testing from 23 to 25 January 2027. Appointments already booked transfer automatically; there is no need to rebook because of the move.",
+   "Instructions written before this date may describe the old scheduling screens.",
+   "https://www.faa.gov/training_testing/testing/November_2026_Special_Edition_ATCA.pdf"],
   ["26 Oct 2026","UAG test format",
-   "Chart figures start appearing inside questions on screen, drawn from current sectionals and not printed in the supplement booklet. The supplement is still handed out; the FAA has not set a date to withdraw it.",
+   "Chart figures started appearing inside questions on screen, drawn from current sectionals and not printed in the supplement booklet. The supplement is still handed out; the FAA has not set a date to withdraw it.",
    "Any source describing the test as entirely supplement-based is now incomplete.",
    "https://www.faa.gov/training_testing/testing"],
   ["3 Nov 2025","14 CFR 107.5 retired",
@@ -6247,7 +6254,7 @@ function vChanges(){
    "Any source citing 107.5 is citing a section that no longer exists.",
    "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-A/section-107.5"],
   ["Sep 2026","September 2026 Special Edition advisory",
-   "The FAA's latest Airman Testing Community Advisory confirms the 26 October 2026 date for image-based UAG questions and says PSI is moving to a paperless Test Taker Portal. The printed supplement stays available until a withdrawal date is announced.",
+   "The September 2026 Special Edition advisory confirmed the 26 October 2026 date for image-based UAG questions and says PSI is moving to a paperless Test Taker Portal. The printed supplement stays available until a withdrawal date is announced.",
    "Anything written before this edition should be read against it.",
    "https://www.faa.gov/training_testing/testing/September_2026_Special_Edition.pdf"],
   ["29 Sep 2025","Exam weighting",
@@ -6371,7 +6378,7 @@ function renderInner(){
    else if(sub==="sync")h+=vSync();else if(sub==="about")h+=vAbout();
   }
  }
- h+='<footer class="foot"><div class="fl"><span class="fk">Sources</span><a href="'+SOURCES.CFR107.u+'" target="_blank" rel="noopener">14 CFR part 107</a><a href="'+SOURCES.ACS.u+'" target="_blank" rel="noopener">Remote Pilot ACS</a><a href="'+SOURCES.SG.u+'" target="_blank" rel="noopener">Study Guide</a><a href="'+SOURCES.SAMP.u+'" target="_blank" rel="noopener">Official sample questions</a><a href="'+SOURCES.CUG.u+'" target="_blank" rel="noopener">Chart User\'s Guide</a><a href="'+SOURCES.ADV0825.u+'" target="_blank" rel="noopener">Advisory Aug 2025</a><a href="'+SOURCES.ADV0426.u+'" target="_blank" rel="noopener">Apr 2026</a><a href="'+SOURCES.ADV0626.u+'" target="_blank" rel="noopener">Jun 2026</a><a href="'+SOURCES.STATS.u+'" target="_blank" rel="noopener">FAA test statistics</a></div>';
+ h+='<footer class="foot"><div class="fl"><span class="fk">Sources</span><a href="'+SOURCES.CFR107.u+'" target="_blank" rel="noopener">14 CFR part 107</a><a href="'+SOURCES.ACS.u+'" target="_blank" rel="noopener">Remote Pilot ACS</a><a href="'+SOURCES.SG.u+'" target="_blank" rel="noopener">Study Guide</a><a href="'+SOURCES.SAMP.u+'" target="_blank" rel="noopener">Official sample questions</a><a href="'+SOURCES.CUG.u+'" target="_blank" rel="noopener">Chart User\'s Guide</a><a href="'+SOURCES.ADV0825.u+'" target="_blank" rel="noopener">Advisory Aug 2025</a><a href="'+SOURCES.ADV0826.u+'" target="_blank" rel="noopener">Aug 2026</a><a href="'+SOURCES.ADV1026.u+'" target="_blank" rel="noopener">Oct 2026</a><a href="'+SOURCES.ADV1126.u+'" target="_blank" rel="noopener">Nov 2026</a><a href="'+SOURCES.STATS.u+'" target="_blank" rel="noopener">FAA test statistics</a></div>';
  h+='<p>The 48/25/20/5/2 blueprint comes from the PSI UAG Applicant Information Bulletin effective 29 September 2025, reproduced identically by two independent sources; the FAA advisory confirms the change without printing the numbers. High confidence, not certainty.</p>';
  h+='<p>P(pass) models your performance on this platform; it is not a validated real-world pass rate. A study aid, not an FAA product. Verify against the source before relying on anything here. Progress is stored in this browser only.</p>';
  h+='<p class="buildline">Rules checked against eCFR on '+fmtDay(typeof __RULES_CHECKED!=="undefined"?__RULES_CHECKED:"")+', build '+fmtDay(typeof __BUILD_DATE!=="undefined"?__BUILD_DATE:"")+'</p></footer>';
@@ -6835,8 +6842,8 @@ function vDash(){
   h+='<div class="call slatec"><span class="stamp">Planning</span><h3>Set your exam date</h3><p>The daily plan and the cram list both key off this.</p>';
   h+='<div class="row"><input type="date" id="ed" class="inp" aria-label="Exam date"><button class="btn gh" id="setdate">Set</button></div></div>';
  }
- h+='<div class="call warnc"><span class="stamp">Format change · 26 October 2026</span><h3>Chart images move onto the screen</h3>';
- h+='<p>From 26 October the Part 107 knowledge test includes image-based questions whose figures are <b>not in the printed supplement</b>, drawn from current sectionals. You still get the booklet. What changes is that you can no longer count on having seen the figure before, so the skill tested is reading an <b>unfamiliar</b> sectional. The Chart Lab and Chart Challenge in the Lab tab exist for that.</p></div>';
+ h+='<div class="call warnc"><span class="stamp">Format change · 26 October 2026</span><h3>Chart images are now on the screen</h3>';
+ h+='<p>Since 26 October 2026 the Part 107 knowledge test has included image-based questions whose figures are <b>not in the printed supplement</b>, drawn from current sectionals. You still get the booklet. What changes is that you can no longer count on having seen the figure before, so the skill tested is reading an <b>unfamiliar</b> sectional. The Chart Lab and Chart Challenge in the Lab tab exist for that.</p></div>';
  h+='<div class="installbox"><b>Put this on your home screen</b>';
  h+='<p><b>iPhone:</b> open in Safari, tap Share, then Add to Home Screen.</p>';
  h+='<p><b>Android:</b> open in Chrome, tap the three dot menu, then Install app.</p>';
@@ -9811,7 +9818,7 @@ function vWelcome(){
  h+='<article>'+fdVig("l")+'<div><span class="fk">Lab and missions</span><h3>Learn it by touching it</h3><p>Airspace you can place yourself in, weather you can change with sliders, a drone you can tilt, and five missions where every decision has the regulation as its consequence.</p><button class="btn gh sm" data-v="practice" data-sub="missions">Fly a mission</button></div></article>';
  h+='</section>';
  /* ---- notices, in the style of a briefing strip ---- */
- h+='<section class="wstrip fd-notam"><div><b>26 Oct 2026</b><span>Chart images move on screen. The Chart Lab is built for it.</span></div><div><b>48%</b><span>of the exam is Regulations. Drill it first.</span></div><div><b>Most missed</b><span>Flying over people and the Declaration of Compliance trip up more test takers than any other topic. There is a drill for that too.</span></div></section>';
+ h+='<section class="wstrip fd-notam"><div><b>Since 26 Oct 2026</b><span>Chart images are on screen in the test. The Chart Lab is built for it.</span></div><div><b>48%</b><span>of the exam is Regulations. Drill it first.</span></div><div><b>Most missed</b><span>Flying over people and the Declaration of Compliance trip up more test takers than any other topic. There is a drill for that too.</span></div></section>';
  return h;
 }
 

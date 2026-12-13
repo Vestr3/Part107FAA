@@ -20,7 +20,7 @@ A free, open study platform for the FAA Part 107 remote pilot knowledge test (UA
 
 Everything is written against the current text of 14 CFR parts 107, 89 and 48, the AIM, the Pilot's Handbook of Aeronautical Knowledge and the Aeronautical Chart User's Guide, then independently re-checked against those sources. The citation and a deep link are shown on every question. The exam blueprint (Regulations 48%, Operations 25%, Airspace 20%, Weather 5%, Loading and performance 2%) comes from the PSI UAG Applicant Information Bulletin effective 29 September 2025, which the FAA's August 2025 Airman Testing Community Advisory names as the current blueprint. Chart and weather figures are pages from FAA-CT-8080-2H, a US Government work in the public domain. The FAA publishes no answer key for its sample questions; those answers are ours and cited.
 
-Last audited against the sources: October 2026. The Date Check tab in the app lists what changed and when.
+Last audited against the sources: December 2026. The Date Check tab in the app lists what changed and when.
 
 ## What it is not
 
