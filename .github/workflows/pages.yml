@@ -1,0 +1,74 @@
+# Part 107 Ground School: the one publishing workflow. Lives on main as .github/workflows/pages.yml.
+# .site-mode on main (one word) decides what is published:
+#   legacy  = main branch files only, byte for byte (today's site)
+#   preview = main branch files at the root, plus the new site at /Part107FAA/preview/ (noindex)
+#   live    = the new site at the root (cutover; set only with the owner's yes)
+name: Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      legacy_only:
+        description: Ship the main branch files only
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main, path: live }
+      - id: mode
+        run: |
+          m=$(tr -d ' \r\n' < live/.site-mode)
+          if [ "${{ inputs.legacy_only }}" = "true" ]; then m=legacy; fi
+          case "$m" in legacy|preview|live) ;; *) echo "bad mode: $m"; exit 1;; esac
+          echo "mode=$m" >> "$GITHUB_OUTPUT"
+      - name: Legacy root (inline on purpose)
+        run: |
+          mkdir _site
+          git -C live archive HEAD | tar -x -C _site
+          rm -rf _site/.github _site/.site-mode
+      - uses: actions/checkout@v7
+        if: steps.mode.outputs.mode != 'legacy'
+        with: { ref: rebuild, path: new }
+      - uses: actions/setup-node@v7
+        if: steps.mode.outputs.mode != 'legacy'
+        with: { node-version: 22 }
+      - name: Build new site
+        if: steps.mode.outputs.mode != 'legacy'
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "1"
+        run: |
+          mkdir work && tar -xzf new/bundle/web-src.tgz -C work
+          cd work/web && npm ci --no-audit --no-fund
+          node tools/assemble.mjs --mode "${{ steps.mode.outputs.mode }}" \
+            --live "$GITHUB_WORKSPACE/live" --engine "$GITHUB_WORKSPACE/new" \
+            --out "$GITHUB_WORKSPACE/_site"
+      - name: Guard, root must equal main
+        if: steps.mode.outputs.mode != 'live'
+        run: |
+          cd live
+          git ls-files | grep -v -e '^\.github/' -e '^\.site-mode$' | sort > ../want.txt
+          while read -r f; do cmp -s "$f" "../_site/$f" || { echo "CHANGED: $f"; exit 1; }; done < ../want.txt
+          (cd ../_site && find . -type f -not -path './preview/*' | sed 's|^\./||' | sort) > ../have.txt
+          diff ../want.txt ../have.txt
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: _site }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v5
