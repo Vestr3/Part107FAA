@@ -4,9 +4,9 @@
    Figures: a separate cache keyed to the figure files, filled one at a time when the page
    is idle (the page skips this on Save-Data), so they work offline before first view.
    Precache failures are logged and retried on activate and on every page load. */
-var V = "p107-75ce5d3b62e4";
+var V = "p107-934c1b8f89e4";
 var FV = "p107-figs-f47105026f2d";
-var ASSETS = ["./","./index.html","./manifest.webmanifest","./qb.json?v=a003d1a37db2",
+var ASSETS = ["./","./index.html","./manifest.webmanifest","./qb.json?v=a830a6f9bf03",
               "./icon-192.png","./icon-512.png","./icon-maskable.png","./apple-touch-icon.png"];
 var FIGS = ["fig02.jpg", "fig08.jpg", "fig12.jpg", "fig15.jpg", "fig20.jpg", "fig21.jpg", "fig22.jpg", "fig23.jpg", "fig24.jpg", "fig25.jpg", "fig26.jpg", "fig27.jpg", "fig31.jpg", "fig50.jpg", "fig59.jpg", "fig64.jpg", "fig69.jpg", "fig70.jpg", "fig71.jpg", "fig74.jpg", "fig75.jpg", "fig76.jpg", "fig77.jpg", "fig78.jpg", "fig80.jpg", "legend01.jpg", "legend02.jpg"].map(function(f){ return "./figs/" + f; });
 
