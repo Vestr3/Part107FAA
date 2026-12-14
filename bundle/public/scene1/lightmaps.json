@@ -1,0 +1,21 @@
+{
+ "note": "lightmaps store y = sqrt(x/(x+k)) as linear 8-bit; decode s = y*y, x = k*s/(1-s) (three: lightMapIntensity = k*pi, uv channel 1)",
+ "pad_lm": {
+  "enc": "rh_sqrt",
+  "k": 1.008075,
+  "max": 7.9469,
+  "mean": 0.15679
+ },
+ "ground_lm": {
+  "enc": "rh_sqrt",
+  "k": 0.053416,
+  "max": 0.1261,
+  "mean": 0.03123
+ },
+ "rim_lm": {
+  "enc": "rh_sqrt",
+  "k": 0.107823,
+  "max": 0.992,
+  "mean": 0.03777
+ }
+}
