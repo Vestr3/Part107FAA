@@ -386,7 +386,8 @@ def preflight(job, exp, A):
     free_gb = shutil.disk_usage(A.work).free / 2 ** 30
     if free_gb < DISK_NEED_GB: die(f"{free_gb:.1f} GB free on the drive of {A.work}; needs {DISK_NEED_GB} GB")
     log(f"disk: {free_gb:.0f} GB free at {A.work}")
-    for name in job["inputs"]: ensure_inputs(job, name, A)
+    need = sorted({n for it in items(job, A) for n in it.get("inputs", [])})   # only the inputs of the items this run does
+    for name in need: ensure_inputs(job, name, A)
     if A.push:
         try:
             br = git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()

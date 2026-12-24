@@ -16,9 +16,13 @@ The commands (Windows, cmd)
     mkdir C:\p107-r8 && cd /d C:\p107-r8
     git clone --depth 1 --single-branch --branch renders-r8 https://github.com/vestr3/Part107FAA.git repo
     set BL="C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
-    %BL% -b --factory-startup -P repo\r8\run.py -- --stage preflight --push
-    %BL% -b --factory-startup -P repo\r8\run.py -- --stage proof
-    %BL% -b --factory-startup -P repo\r8\run.py -- --stage final --push
+    %BL% -b --factory-startup -P repo\r8\run.py -- --stage preflight --push --skip stills
+    %BL% -b --factory-startup -P repo\r8\run.py -- --stage proof --skip stills
+    %BL% -b --factory-startup -P repo\r8\run.py -- --stage final --push --skip stills
+
+This first run renders everything except the hero stills. The stills come in a second, shorter run (about 20 to 35
+minutes) after the finished kit is in the site, because they are pictures of the finished scenes. Their inputs are
+added to this branch then, with the same commands and --only stills in place of --skip stills.
 
 If Blender is somewhere else, this finds it:   where /r "C:\Program Files" blender.exe
 Run the commands from C:\p107-r8. The work folder is C:\p107-r8\work (the EXR masters stay there and are never
