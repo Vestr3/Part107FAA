@@ -1,0 +1,1160 @@
+{
+ "about": "Revision 8 render job (plan section 5). Items run in this order, one Blender process each. args_* are added to the script's own arguments; with common_args the job adds --out --stage --threads (and --proofs where proofs_arg), --gpu on the PC. return: the files (globs in the item's out folder) that go to r8/out/ITEM; convert: 8 bit lossless WebP for files the cloud reads as 8 bit anyway (colour plates, study backdrops), everything else as written. compare: proof files whose mean colour must match expected.json. cost: work_mps is megapixel-samples at the final settings, factor the cost per sample against the calibration frame (bakes about 3), overhead_s the CPU work (scene build, numpy gates, export).",
+ "branch": "renders-r8",
+ "repo": "https://github.com/vestr3/Part107FAA.git",
+ "repo_inputs": [
+  "public/field/trees.json",
+  "public/scene1/pad_night.hdr"
+ ],
+ "scripts": [
+  "blender/r8/airport_layout.py",
+  "blender/r8/bgeo.py",
+  "blender/r8/buildings.py",
+  "blender/r8/common.py",
+  "blender/r8/farm.py",
+  "blender/r8/gates_ths.py",
+  "blender/r8/ground.py",
+  "blender/r8/horizon.py",
+  "blender/r8/nodes_ths.py",
+  "blender/r8/proofkit.py",
+  "blender/r8/slab.py",
+  "blender/r8/stills.py",
+  "blender/r8/tiles.py",
+  "blender/r8/trainer.py",
+  "blender/r8/trees.py",
+  "blender/r8/tunnel.py",
+  "blender/r8/util_ths.py",
+  "blender/study_backdrops.py",
+  "r8/run.py"
+ ],
+ "input_sources": {
+  "study": {
+   "note": "the published drone and pad, decoded from public/scene1/*.glb with blender/decode-glb.mjs (the PC has no node); pad_night.hdr comes from the repo",
+   "from": [
+    [
+     "/tmp/r8/scratch/study-assets",
+     [
+      "drone-raw.glb",
+      "pad-raw.glb"
+     ]
+    ]
+   ],
+   "from_repo": {
+    "pad_night.hdr": "public/scene1/pad_night.hdr"
+   }
+  },
+  "stills": {
+   "note": "tools/sky-export.mjs exports (cloud only): 7 scene files, 7 page skies and the store files they name; the page captures (A/B, plate, fog, masks) stay in the cloud, the cloud runs stills.py --post on the returned EXR masters",
+   "from": [
+    [
+     "/tmp/r8/out/stills",
+     [
+      "*.scene.json",
+      "*_sky.exr"
+     ]
+    ]
+   ],
+   "referenced_store": {
+    "base": "/tmp/r8/out/stills"
+   }
+  },
+  "ground_today": {
+   "note": "the ground plates the site used before Revision 8 (public/airport, removed from the working copy in the integration): ground.py's colour gate G5 compares the new plates with them",
+   "from": [
+    [
+     "/tmp/r8/scratch/ground-today/public/airport",
+     [
+      "ground_inner.webp",
+      "ground_outer.webp"
+     ]
+    ]
+   ]
+  }
+ },
+ "inputs": {
+  "study": {
+   "note": "the published drone and pad, decoded from public/scene1/*.glb with blender/decode-glb.mjs (the PC has no node); pad_night.hdr comes from the repo",
+   "archive_sha256": "e519013ce927aca275caacf08dbb8411013685bdedc393717e6e0d08f6c95979",
+   "archive_bytes": 1608116,
+   "unpacked_bytes": 5528764,
+   "parts": [
+    {
+     "file": "study.tar.xz.00",
+     "sha256": "e519013ce927aca275caacf08dbb8411013685bdedc393717e6e0d08f6c95979",
+     "bytes": 1608116
+    }
+   ],
+   "files": {
+    "drone-raw.glb": "9dc5d595d1c413e16da088cc91153fe8ab02f358f6a17a7072800edef16fc894",
+    "pad-raw.glb": "4558f6be87e4bc046a25a648084a9f6d40af2b376c02d37dae23ac1747d5204b"
+   },
+   "from_repo": {
+    "pad_night.hdr": "public/scene1/pad_night.hdr"
+   }
+  },
+  "stills": {
+   "note": "tools/sky-export.mjs exports (cloud only): 7 scene files, 7 page skies and the store files they name; the page captures (A/B, plate, fog, masks) stay in the cloud, the cloud runs stills.py --post on the returned EXR masters",
+   "archive_sha256": "73a2a616057f7bdda5af7c5dd7698dd9077faf80f596ae71424adc6d6dec04be",
+   "archive_bytes": 38744432,
+   "unpacked_bytes": 46767857,
+   "parts": [
+    {
+     "file": "stills.tar.xz.00",
+     "sha256": "f2122cfb723470c1f4d35df7e8dfd6aa77709bb627650ea64a111dd195136e1f",
+     "bytes": 3670016
+    },
+    {
+     "file": "stills.tar.xz.01",
+     "sha256": "6bee98f33ad3a156978302758ca99f804a504e2d7d566ebd7ccd58651de8d3f6",
+     "bytes": 3670016
+    },
+    {
+     "file": "stills.tar.xz.02",
+     "sha256": "999364d8cf49c7b82eec68acedf3429c668cfc1f23ff463730848807ac13d12f",
+     "bytes": 3670016
+    },
+    {
+     "file": "stills.tar.xz.03",
+     "sha256": "5515c38feee13ecbb7a3994f246ca3dfe46d0ed07a561cbaaab18e7171bc1dc5",
+     "bytes": 3670016
+    },
+    {
+     "file": "stills.tar.xz.04",
+     "sha256": "32317fcf03ed0a2cb17f2fb11b50783a0362dc752eb8f5631e1650ac04334ab2",
+     "bytes": 3670016
+    },
+    {
+     "file": "stills.tar.xz.05",
+     "sha256": "d38552bfffb59476285a420ec96ca7ea15c1af942760eb856a818c8dc9d8db1c",
+     "bytes": 3670016
+    },
+    {
+     "file": "stills.tar.xz.06",
+     "sha256": "962ca6b2d06e0f19e7876b2650538a58593ef963756d28c0c751e8b097000f61",
+     "bytes": 3670016
+    },
+    {
+     "file": "stills.tar.xz.07",
+     "sha256": "19b8d4527bba5a35d525b6bb4636932cb1ac241c8fe1b9f586b84af4cc7854c0",
+     "bytes": 3670016
+    },
+    {
+     "file": "stills.tar.xz.08",
+     "sha256": "c5f8427eda3abd07bb5c5ee4a98fe8028ab03bbfc0c11035749957dc06c2f8ce",
+     "bytes": 3670016
+    },
+    {
+     "file": "stills.tar.xz.09",
+     "sha256": "c16464f60cf7b990096a8d702fb39c7d94b3888d8a965d83e05601e01d786897",
+     "bytes": 3670016
+    },
+    {
+     "file": "stills.tar.xz.10",
+     "sha256": "d687a2b6e4671dbc056414b61c90ebb564931f7f0d2c1dfedef1152601d3485a",
+     "bytes": 2044272
+    }
+   ],
+   "files": {
+    "airport.scene.json": "20786bc2a7cada1ac1795b62af4fa6e51d6335a30b47ce6a9d609007b0906bfb",
+    "airport_sky.exr": "0aa41a0f072d8f017945e4a48cec8d5332ff335dae04eb2276a8b035f04eb2b0",
+    "asset.scene.json": "4014ae2e2d1c6033bf86a2c2e4565498a6bf485fbf7ecf367d11d97c8bf991af",
+    "asset_sky.exr": "6a02cf7aca065bb09ea4cc6a8f256cb15e4c56a84a7eede7f046f22f390e7772",
+    "drone-lab.scene.json": "78274d2e7d4e20a089ca6be7b39f52e62a75855d0600a95f5cf552efc333b51b",
+    "drone-lab_sky.exr": "21446fc49dc31ab6f48e6cfd9005a0eed128ea871da291dd3f467efb42d35b77",
+    "operations.scene.json": "611d1677f0ca03d6bb24037c001c3f7f523e8e6780cbfafc87611b05bdf5d336",
+    "operations_sky.exr": "f41e3fdf64c8fd5bb8b0d787343ade61dba2451e8aa3d41e914e1976c0057e89",
+    "performance.scene.json": "21f795b0ab275d020887d0acc14d87a275a6cec7908cec646bbccb40ef5fe69a",
+    "performance_sky.exr": "d62990b57be983c1dd9ca20892ba3f170eb28696e75c2b9cbbf38068aa6eeb24",
+    "rules.scene.json": "14f49a328bda29f7b5dcca0f675f4756f2640ea0b7c5c6bd3b6fd0784419be2f",
+    "rules_sky.exr": "b0b2d2509dcbd65a5845528f0b9548764ec2e5ca542679e1dd69f1a0f20251ad",
+    "store/005b8d6319ee58ddda6e.bin.z": "005b8d6319ee58ddda6e424c53eb43b28ce6eb7a3b5677b31380b427a6ead886",
+    "store/00e66a945362b90b41d4.bin.z": "00e66a945362b90b41d4f06a427176b83684be271b5f88088fc045bb051f0a42",
+    "store/01254f48d9655d931760.bin.z": "01254f48d9655d931760d2d68a1600ab8d8930ba3d8d325c97acc3b035d85de9",
+    "store/012d4a1aad88212ff50d.bin.z": "012d4a1aad88212ff50d72a703f9f35818d7818aefc5cabf134407605c6c1279",
+    "store/015c0b5b00d924d33938.bin.z": "015c0b5b00d924d3393811f12ca0e6c0d1e854336ddea6b326d93b71683aa619",
+    "store/018bace75efaf4e27c77.bin.z": "018bace75efaf4e27c77d8c839a576a082eae4ead6251bfd08851e4c2af16bc6",
+    "store/01f8bea35e94f63d6097.webp": "01f8bea35e94f63d60979d5e8207bbd878d815a7a61d05b77a232189587b34ff",
+    "store/02023771bdfe4b4ed186.bin.z": "02023771bdfe4b4ed1868946db15e37539b3bd825566efbfface0fd546d76fda",
+    "store/022e8dcd4989a503cbde.bin.z": "022e8dcd4989a503cbde56831b8a957f3b5a6ddfb65127e1da032214aacf1249",
+    "store/02e6daced18ed5023d97.png": "02e6daced18ed5023d97c0b45162bdaae3ccae3592f76bb2e8a233110ef43106",
+    "store/0355b529dedd913e5fa0.bin.z": "0355b529dedd913e5fa06c031932da59b6f6c982058dd1548ca20c4093a5c28c",
+    "store/03725dd48722f1591f08.bin.z": "03725dd48722f1591f08b4dedbb5d57b44be4a4c05b6bcc6c2313830b327394d",
+    "store/04394e85f64635bfcde1.png": "04394e85f64635bfcde1a8f2c3d2ed3638d650cd0925ad9c81581f90835097f3",
+    "store/0450136b238e889d8c86.bin.z": "0450136b238e889d8c8616b9a41dd4e0c9118da4309be1c32d55717f05707eb7",
+    "store/046b768489c007ebf67e.bin.z": "046b768489c007ebf67e22df7e00de422231fd7ef1943a9d486d570237f18d8e",
+    "store/06bf9776800fc662bf76.bin.z": "06bf9776800fc662bf76ee4dd1414a2b905cc14270d3c3ed00a0c30733e7b038",
+    "store/07db6e9c3ff667874ac4.bin.z": "07db6e9c3ff667874ac4a13824dc5e3efb5d81442d1e0efbd7539a4b351f9305",
+    "store/084b0ce1414e1e97f4b5.bin.z": "084b0ce1414e1e97f4b548d096a86150095abc50c1b58f95492eeeab4d9c05e8",
+    "store/08f2540ce9c75f355b4b.png": "08f2540ce9c75f355b4be06af76f1de8e931919249b5e0743e3e0567b789ee9b",
+    "store/0b8aa83f84069c26e685.bin.z": "0b8aa83f84069c26e685e7aa76f58903d43a2a65a1e06acdb1a1d9a5c9d259ce",
+    "store/0c2bd0641bd7eecd7384.bin.z": "0c2bd0641bd7eecd73840a8587b3452193ebb534f08a715c098c684ac6c8f4cb",
+    "store/0d6fb879237679c68b5a.webp": "0d6fb879237679c68b5a85eff897c95edf65ca763071ff06480a9552a1f9a154",
+    "store/0de2fef377cf18793a20.bin.z": "0de2fef377cf18793a2051e8e2de16999d8993f777668562c438ffce8d7345e1",
+    "store/0e2bee38c0e8f2440589.bin.z": "0e2bee38c0e8f2440589608a564215a0dc11d27bc203ebe4cf9ab0afb9019299",
+    "store/0ea4d68f0a6c377a9c0c.bin.z": "0ea4d68f0a6c377a9c0ca5ce09c18647935336ac0f0886ebb7882d045ad35018",
+    "store/0ed867a6737d2437a82c.bin.z": "0ed867a6737d2437a82ca02c39ce7d31507e20feb1bea1417e44b0336b01206a",
+    "store/0ef3cb5d31df41d6d5d2.png": "0ef3cb5d31df41d6d5d28e1ca2606d70c92d1baaed0e1223ef7467f6cbd2af5d",
+    "store/0efcd4f971cbc49caeac.bin.z": "0efcd4f971cbc49caeac8bf25a2d166663c06115fbd4c8b4bbd65dc68525eea4",
+    "store/0f5b90e0c66328eaae2b.bin.z": "0f5b90e0c66328eaae2b0f05bfffde969fe0a537743325306dc6b78e08f874ca",
+    "store/0fde5b8fc0e0c2644daf.bin.z": "0fde5b8fc0e0c2644daf5d68287a130b25a2d4f32474773f267b6e9921b7566d",
+    "store/1005695e07fbb5c30a03.bin.z": "1005695e07fbb5c30a0340210290f02598fb2229d4e504d32d489e695178e875",
+    "store/1053b3600e0fc611bee4.bin.z": "1053b3600e0fc611bee49865064b2d685d17df3d5a9d1c06755d8f0688b09b21",
+    "store/10706643502cc3fe9618.bin.z": "10706643502cc3fe9618403e30dcd2e8d4d1719138a41f7e3402fa55b4c20de3",
+    "store/109de9b62022702ff9c4.bin.z": "109de9b62022702ff9c427f0d72e61ccd64e02dce612f4b47b288f70fc865b6f",
+    "store/112f5c514bc44141d17e.bin.z": "112f5c514bc44141d17ea0e813c5d54916718280e7ad465f75d5031c553952a5",
+    "store/1193b9dc9677fd341170.bin.z": "1193b9dc9677fd341170aa1a05f2c5fa36aa308cede540d943d89ba07fb0bf79",
+    "store/119ab0eb759b5d2e3673.webp": "119ab0eb759b5d2e3673c145be9e7832a693be6cf6a4a30ec93b0bd76f8a2104",
+    "store/11bc67d273c439e0c20f.bin.z": "11bc67d273c439e0c20f676d3038029ea50cd64f2d73854de2ec0122dbc55ac8",
+    "store/12109159b9320c1bfba4.png": "12109159b9320c1bfba49350da6251484666faf9bbfdd79625d731f3258dcc87",
+    "store/12f6bc5ed00c8ad173e9.bin.z": "12f6bc5ed00c8ad173e92d69943653367a83856fd31568c443c247adeebb3332",
+    "store/1336b77e6e53a79d28ee.bin.z": "1336b77e6e53a79d28ee14ceb20049177116315cdbebcfbb66b4573f15ac3157",
+    "store/134d27eef6ca7302037b.bin.z": "134d27eef6ca7302037bb9e675c67de69ecfabf615a0f60aca1e0eeaa6a91ba9",
+    "store/135e9bc8b3c3e7b1b1fb.bin.z": "135e9bc8b3c3e7b1b1fbc47fce3555c2c9cb9dcb4def073f931d9ee882837ec5",
+    "store/13da7da14e7ee4e1fd02.bin.z": "13da7da14e7ee4e1fd02154fdcf1c69c5f8246f12bd72fdd6e91671fe3a042f0",
+    "store/157061f69839ac721b0e.webp": "157061f69839ac721b0eacf941becbd4c188defa1389e3ad45f64e090942f8d4",
+    "store/15b7a3328727c9f7786c.webp": "15b7a3328727c9f7786cefee8d47886f10b9b56251a1536d23fcb66e0fe8d76f",
+    "store/15ee89af8c38ca9832ae.bin.z": "15ee89af8c38ca9832ae5e899a4332cf4f15cdedc68e84c70906539f33d3ccff",
+    "store/15fe6551124c8a47c6c6.webp": "15fe6551124c8a47c6c6e17ba4bdb771dfa8edd92861fd21df20191428ca0f34",
+    "store/161248dbef87de80dc2a.bin.z": "161248dbef87de80dc2a41ddc255a37660ec57f970dbd88d1093db7ad749040f",
+    "store/16ac196ae9145dc845bc.webp": "16ac196ae9145dc845bc9da7b84acff288ff5f7fddbb13b9bf7d27f011715444",
+    "store/1727f9407bb073e1205d.bin.z": "1727f9407bb073e1205d382b55aa01bcda59cecfa3483137ea988f3a96bf86ca",
+    "store/18c29971408f55633d50.bin.z": "18c29971408f55633d5026cc15ddbf5f37b10fa17156b905ad248e94a7499a39",
+    "store/18fe66b992fbb148e608.bin.z": "18fe66b992fbb148e608305e04b2a90800572c3a174ed4fddba321576865a1a5",
+    "store/1909989862001c88c52f.bin.z": "1909989862001c88c52f4bcc93c7aa610fb48d9cc5312019389d73375ea369d5",
+    "store/19c27de142f9c1f3f1a8.bin.z": "19c27de142f9c1f3f1a8466023711431624e8511601dac50006c0e2cb79d4454",
+    "store/19e4f0198a3c268cb9dd.bin.z": "19e4f0198a3c268cb9dda5e5b00a223059e2baa76b05229b8e034a722128e3d9",
+    "store/1a25b1dd1be6bd2591b6.bin.z": "1a25b1dd1be6bd2591b663de698aa14cd642cade24282a02587f2b525758a16c",
+    "store/1a37f352b54c4d9ff57a.bin.z": "1a37f352b54c4d9ff57a7e76e352787a62775ff2414d8fd4999a89b01a35f925",
+    "store/1ace6548915855fe36c1.webp": "1ace6548915855fe36c1a0f433e637c9115b981f9330495c3f61f9943d62d42d",
+    "store/1adc07de2a748a840fb4.bin.z": "1adc07de2a748a840fb45a7b35979de145314024c3498c75db6459070688353c",
+    "store/1b192de1d4f1ef70709b.bin.z": "1b192de1d4f1ef70709b4279b40d77025e72cba279b753eeb92e0970b5816379",
+    "store/1b547785e000fc937069.bin.z": "1b547785e000fc937069e5bf1e27e17cf57526f200791cf8afa1aad6d04d7734",
+    "store/1c93e202649ec0eaf804.bin.z": "1c93e202649ec0eaf804bb87004efd4e091ea44db1cfbc516a38d6fec1611af7",
+    "store/1cd4bed09efff06c9f7e.bin.z": "1cd4bed09efff06c9f7e523fdba5ae202790a49b0b078e7af91e49220fa7734d",
+    "store/1d953431d6090d2f07d8.bin.z": "1d953431d6090d2f07d8ccb94e34b2eddf6271ba2a5bc5f53459132e8f06b6e7",
+    "store/1e152e5365d4ed8f8bde.bin.z": "1e152e5365d4ed8f8bdeb0e0d562a1fc4d299caa5de82489c82a57da62826989",
+    "store/1e81819dbfccdec01c57.png": "1e81819dbfccdec01c57de9bea25eb60f37803e299f333fc021adbd5c4cad688",
+    "store/1e908602032a0a790127.bin.z": "1e908602032a0a790127fd15c75c616d3c71768784e82140181cf9949c4c256d",
+    "store/1e9dcea6c686ade16042.bin.z": "1e9dcea6c686ade16042404974afea0af24e9e5ed307f882c3b6a66689151386",
+    "store/1ee79fa40677b730fd1c.bin.z": "1ee79fa40677b730fd1c7dbc31aadf2b2a71b55e12e0c4888e8ecaf56d539a53",
+    "store/1f1bec8515d00a69702c.bin.z": "1f1bec8515d00a69702c8b9cd407e2f4867673ae8d8c32271ce8bf84b61dfa4e",
+    "store/1facf36ecf1154ae08bb.bin.z": "1facf36ecf1154ae08bbe37dc3858042f940e6974f296e9eabcf81e035d22f26",
+    "store/20b38b949899e8a3d0a6.bin.z": "20b38b949899e8a3d0a6d96f50df8248102138f13bf96843c609d2877561ba66",
+    "store/21129d5d8ccd84ff32a7.bin.z": "21129d5d8ccd84ff32a7bcde481a8af000ca86949e64932062366e433e631ffb",
+    "store/2208f3921715c71d1444.bin.z": "2208f3921715c71d1444dafeacf3e5b5b7704166d37b3a320efabef48271b313",
+    "store/2209db2d01a9dd97d308.webp": "2209db2d01a9dd97d30892db844f0baa5ad8e724a419e945e50865994f977464",
+    "store/22a8c859b21e9e83b007.png": "22a8c859b21e9e83b0070080b890b011db4606abd5a4887a2f5303a835b75400",
+    "store/244c16a1cb45ae7602eb.bin.z": "244c16a1cb45ae7602eb885eed1e6b2ce82c590f2df920e580f6d05020455f98",
+    "store/247e4a2802c0c935de54.bin.z": "247e4a2802c0c935de5440a574fa036054539c534e9875c14a5fd3eba9ed65f0",
+    "store/24805fe0b2699dad6928.bin.z": "24805fe0b2699dad692803812352634a430143f0bf86ef222be33dadfd5a4973",
+    "store/24a6d045cc198967fade.bin.z": "24a6d045cc198967fade466cb1989ff2b60644dad73371e1c5bd20aa3d151b02",
+    "store/24c78458be41be0a037e.bin.z": "24c78458be41be0a037ebc5e80a27e29aa8fd5c85df42703e16ca30edabcc207",
+    "store/24e0abf4c44b5091a5e4.bin.z": "24e0abf4c44b5091a5e401221144b813881d54f51028cfae73b8d9caa4d1a962",
+    "store/2512b07fa0c5ef19b30d.png": "2512b07fa0c5ef19b30df14230c06f2fa40b4c0698e0ac2ff981744b99e2fdbf",
+    "store/2570e567b20785f6730d.bin.z": "2570e567b20785f6730dfe2a9646fc667569a8c5465be90e87c2dd45381035c4",
+    "store/2577bcf5ed92422d5726.bin.z": "2577bcf5ed92422d5726cf2c5cd9927b8a3680d2bc78fb3235699a680781dcaf",
+    "store/2652ba4e8e8bf4e1f8d3.bin.z": "2652ba4e8e8bf4e1f8d3d267c8904b0b36cf7960d6649dc4e34ff05f1347010e",
+    "store/26aea51d7ade5f0fa44d.bin.z": "26aea51d7ade5f0fa44d6c685fbdfa74f4d357fc91e86973ec5b5d4ae964b3e9",
+    "store/27300449d3039cf15b1e.bin.z": "27300449d3039cf15b1e385756b5a6af0bf1910f16dc15f302774f047438627d",
+    "store/275241bfa5fb84a24d35.png": "275241bfa5fb84a24d35a867fe3cf71ce32bdeefff84007bed3a8a6c01826583",
+    "store/27672272a257c9a1d079.bin.z": "27672272a257c9a1d0792b8e57a18aa8795f4cff2e0c2fac77aa42dd9152d8e2",
+    "store/282fa8f8f28b309174d7.webp": "282fa8f8f28b309174d792c84ae1a2115e3f9bf3b63b898ffed3b864ac4204dc",
+    "store/2849909264959d0eacf2.bin.z": "2849909264959d0eacf2711340bf06b5793b3cc053370edf645556f2122ccc4c",
+    "store/28bf3bb21bd4451da038.png": "28bf3bb21bd4451da038bef9c0d80e5d1acb029ac04f73c7af45db758f35894c",
+    "store/29bd7615b42b46349f03.png": "29bd7615b42b46349f03798e1d35e45f86a38070519e4107c543df1f52ea6985",
+    "store/2a5157fdfb39abdcd832.bin.z": "2a5157fdfb39abdcd832e58af30d4aa9d3d1bf4bdac02687f5cc17300c853d0c",
+    "store/2a8597ba61ec6bc30587.webp": "2a8597ba61ec6bc30587967453e2303d8a360f89e037f7601c8d135b3c088c3f",
+    "store/2aca3afb902ab4e37feb.bin.z": "2aca3afb902ab4e37feb93455837cfbb8ec47fe8e308e95712b13f55f52888dc",
+    "store/2b178c5be5213b67ae1c.bin.z": "2b178c5be5213b67ae1cd90e2fbb97bbfd8b6be61fa72f4c02a2a7a490dc63e0",
+    "store/2b924a4d18eb6bcced21.bin.z": "2b924a4d18eb6bcced215107c456e31796a11e7c7c3c435192213c5c0017f994",
+    "store/2bbf9746f2f7ad2b9745.bin.z": "2bbf9746f2f7ad2b9745c48efd8b51717c2b81f39d6a2ce0a48b43edd36ad89b",
+    "store/2ca4ebe42b258e3d811f.webp": "2ca4ebe42b258e3d811f4b0a0324c1970bfab2abbe94a479f46befeb355687fc",
+    "store/2d712bf8353540780b18.png": "2d712bf8353540780b189fd3479e3e99602525fa633bc5f2c012a82f4d0bab46",
+    "store/2d7f3e1c20e3e8cc5d49.bin.z": "2d7f3e1c20e3e8cc5d49179fc28a4710512ffdcd0121878462c8f5500787002d",
+    "store/2e0e27748c38925fdf5d.bin.z": "2e0e27748c38925fdf5d603d7d4a7bfa2eba56f0c00cf2ba89cf0a510e5fcf99",
+    "store/2ee28f2d898e57438c9a.bin.z": "2ee28f2d898e57438c9ac1fb7fe88724cf295ea22d5e65aa0bf0ee71cd92939f",
+    "store/2f25319260fd7c8228d9.bin.z": "2f25319260fd7c8228d9a1d5952e65a670bea254da25c05163f241804ffdfc73",
+    "store/2fd493200b677caf1e5b.bin.z": "2fd493200b677caf1e5bfcaa7ebe7190b94b697da02c1adafebcea86f7ce4a93",
+    "store/30ed87d34b331b9eb4a9.bin.z": "30ed87d34b331b9eb4a911fd9f37eaf3ba2ca8a19cd4b592dfe0198bd22106b4",
+    "store/31ad03f0e3665c86b4c2.png": "31ad03f0e3665c86b4c28f4432d80dc103d9ffbf6255e1f9a1748814207a2184",
+    "store/31bd3b6b61e5a99a5faa.bin.z": "31bd3b6b61e5a99a5faae76cb02ad14cbaacbc8f2b7b8d8d426d4e6597952c9a",
+    "store/32a628513e31fd75eca7.bin.z": "32a628513e31fd75eca7345643571a8daa8e1e6ab4ead82b65588c11dc4dd992",
+    "store/334ed12c01e3bcac3129.bin.z": "334ed12c01e3bcac312965c6e30d237882809d3095ecf633da26781ddc1d96fd",
+    "store/340b7ced0533340af5dd.bin.z": "340b7ced0533340af5dd9423ee2921273bae9668ad60cf89dce1f78517c0ee6a",
+    "store/340d550d4dbc8a36a5e8.bin.z": "340d550d4dbc8a36a5e847bb1625533748c7dd11f17601c71bc6446372e0ed9c",
+    "store/34216dc15fc7c06784bd.bin.z": "34216dc15fc7c06784bda77efa5eb62b4021a802b9bccf5d25132bd8a2bfb27b",
+    "store/346e84703034f86fe775.bin.z": "346e84703034f86fe7759e9b55c46d015fa88af550ea3ff8181156f0b6a3c6bf",
+    "store/347436b671ffc471d3c2.bin.z": "347436b671ffc471d3c2de4e83eb286da667c36d5e6a0918619f1e0e6b7dbe7f",
+    "store/34f330b8bc2ffd0f5263.bin.z": "34f330b8bc2ffd0f5263dcd910695368d16abb7e80337fb4992bba7c4ed8f180",
+    "store/35f31bf2d73cccacbe33.webp": "35f31bf2d73cccacbe330cc22f504c0689dc1cc38ee926e3eeb67f89084a85f2",
+    "store/36011df4ca5a5f310516.webp": "36011df4ca5a5f3105165c0102f8e4fe88cd79858c6b58c5b6480e21f04b5309",
+    "store/3641dcd57aee60254ead.bin.z": "3641dcd57aee60254ead7abeb893ca5d5482252ac7cfb0f534e8cdc43250a586",
+    "store/3671cdf528efa90513c1.bin.z": "3671cdf528efa90513c1aabb44a9d785cd80bf6b14d947ffc5d54dc898acbe59",
+    "store/370bc17ecd04ec3da3a9.bin.z": "370bc17ecd04ec3da3a9ad8b8e124e46bca309644dc2fd38a8f1d7ba21a0baef",
+    "store/373962747702d91cfb5b.png": "373962747702d91cfb5babbde01c18e2151075b435d202462eece9d0c35012e9",
+    "store/37a37b161c13f1c40abc.webp": "37a37b161c13f1c40abc5daf2c5136b30de46d4ece4825940035324b4a143b24",
+    "store/37ea1fa475c92b230e8c.bin.z": "37ea1fa475c92b230e8c749b37676f7b700f7b31f0b77ab6d49fee2ff8a5610d",
+    "store/3819ad5355f474400efc.bin.z": "3819ad5355f474400efcf89f8626e9be6e6a8712e514d0f248714dcd0953b1a2",
+    "store/3844643e9fd0858b68af.bin.z": "3844643e9fd0858b68afb023714cacff6e0982eb9fa3e798054739b8023b7b32",
+    "store/39a3a3e2f75189fd9660.png": "39a3a3e2f75189fd9660fe31f42bbbd7e336e00aa0db07f8b9ef84401367ad7f",
+    "store/3a0e3b712daa001bafb0.bin.z": "3a0e3b712daa001bafb082cdca23970e51d9064da07f657992deaa63cf548538",
+    "store/3a15d86c0c315ad2f382.bin.z": "3a15d86c0c315ad2f3825288ee03fbe5e617566725080d7428306d8307e20787",
+    "store/3a6f564c34ffea5735fb.bin.z": "3a6f564c34ffea5735fb69860cbe8d15588180e1f2cac5ddcd8fcc5a9f47ab27",
+    "store/3ae6947d5deb25abc150.bin.z": "3ae6947d5deb25abc1507ad0b0d3b307926bf9a67625daab78da3eaeafe1fcc0",
+    "store/3b53ace984b54179b4c1.bin.z": "3b53ace984b54179b4c19b5a00a8ca8cfce8affb6dced3befaa11f2420207725",
+    "store/3b55372145fe04d0af55.bin.z": "3b55372145fe04d0af55722a127b2ec418d35dc8af08046b8dcc5af26f77642a",
+    "store/3bd5358b2c5a18bea8f2.bin.z": "3bd5358b2c5a18bea8f2bc6f444fa87324c4d314467aa935103e6a04a62de4a3",
+    "store/3c7e67a20b6f52f9e47f.webp": "3c7e67a20b6f52f9e47f1137d34d3993ec04b99b2cdac455dcd5716c4c51e5eb",
+    "store/3ca9b3515121c2c5c38f.bin.z": "3ca9b3515121c2c5c38f80222b98e53227f3ab156751fe7b9bb42079b65f0db0",
+    "store/3d5080d04a2139cf0cc5.bin.z": "3d5080d04a2139cf0cc55513028db7e368c38c51911db13e0ef428663fcf9237",
+    "store/3e0800ea22f0e4bcab5e.bin.z": "3e0800ea22f0e4bcab5e3f2280c07bfcc229f1976447750e4979f4b812c69b8d",
+    "store/3e7cf77b6aae6ce56809.bin.z": "3e7cf77b6aae6ce568093a907f7a329b42e6240df4ff126c73d71387e8e48f76",
+    "store/3ec93e77044bf3fe036c.bin.z": "3ec93e77044bf3fe036cf6917dcbc0d8ab30ed98c1a994d220331f2850e332a4",
+    "store/3fa6944c0d89a3c5f27b.bin.z": "3fa6944c0d89a3c5f27b1224c167046bd43a0ce33ec629070f03e38dcd1c5e9e",
+    "store/4036414305999b1a245f.bin.z": "4036414305999b1a245ff6dbead04349d6246ed76e2d2dd56163e2afd1457a21",
+    "store/40c8a3c53007e7d70d6d.bin.z": "40c8a3c53007e7d70d6de02be66d98bc92439356678cff6377308b7031d1ad71",
+    "store/40d0297f369bc62e8bc3.bin.z": "40d0297f369bc62e8bc395274bb00dccad6545bcdff715067ab5a663ce6b87be",
+    "store/41171dd79fecf4ba6e71.bin.z": "41171dd79fecf4ba6e71e4ba347351b6525b33945276a755c75f4d1c16445f93",
+    "store/41b2d427d4588795bcd6.bin.z": "41b2d427d4588795bcd6186b07eb68487e64ed83894f4c76a3b04d11caa1a8dd",
+    "store/430007c265ead86965d7.png": "430007c265ead86965d7e760909482f2b7d9906b69be03cdd2f73966550ecb85",
+    "store/436f5f7e917ef7fb6c31.bin.z": "436f5f7e917ef7fb6c3150c7bd61720964612f33ecedb01b8e24a60a8220b07a",
+    "store/4371740a2047a14f0775.png": "4371740a2047a14f0775b0acb9ec3a299681df5a81e1cf089801d02dad70aa43",
+    "store/4372737a14728fc54f97.bin.z": "4372737a14728fc54f9781443d090ed653d90716c20ed0510dbdbad87ccc79c1",
+    "store/43b12193ca34b39b1f59.webp": "43b12193ca34b39b1f59343d8dbc7fa322371baa61b2bcd5b585505130cc2f77",
+    "store/445aeeeb652eec8ec952.bin.z": "445aeeeb652eec8ec9525a03b4e833c283d8272e1296c1761cf5835b592881a5",
+    "store/44a6bf4afeaa72729ea6.bin.z": "44a6bf4afeaa72729ea683481143d4d78277174cb3f34ac79d778cc7d5bea6c5",
+    "store/44e98ca4458f9fda684b.bin.z": "44e98ca4458f9fda684bbcdd204a80a8e2cf565a431fd7e93ea0f64059c90a9f",
+    "store/454432971912f6fe3e35.bin.z": "454432971912f6fe3e350db400b76db52c708e4ecc87a4b6fe7523693fe848ff",
+    "store/459358ab31bc6cc2f3ca.bin.z": "459358ab31bc6cc2f3ca939fbeb5c393b1fb4792bbaacc69adc760babca33668",
+    "store/459ace2ddc973a965399.bin.z": "459ace2ddc973a965399ddebf80bb72bcabb44213b99dfc007910064b570e6eb",
+    "store/45a5da08882740c70e47.bin.z": "45a5da08882740c70e4741c421d74302f82be7c0ebc44fffd99b85d2291cd6ab",
+    "store/46627895ccbe3e94ecaa.bin.z": "46627895ccbe3e94ecaab9d038fe184753ec58bd3e03c91a6567f52390e3f20e",
+    "store/473850904bd7085ae73d.bin.z": "473850904bd7085ae73d7e8ab0a81e31e86643daf7f3b72f545d6df056a86a96",
+    "store/473fd784a89353f2fe37.bin.z": "473fd784a89353f2fe3740dc2a96e1640c58819496f641052ef200e650171951",
+    "store/480fb39d123c872dc6fc.bin.z": "480fb39d123c872dc6fc40898af63ccfd779e1f1439621bd86d89169c3ac2fec",
+    "store/493602302d47178baede.bin.z": "493602302d47178baeded33c6760cb2820909e080891c4da41135325dcf194e3",
+    "store/4a30c39c00be962f4961.bin.z": "4a30c39c00be962f49619e9dcfddffb73c82298b70de15e38a324c3e71f319b6",
+    "store/4a92f9d827efe8c8b44f.bin.z": "4a92f9d827efe8c8b44ffe96ecb8b9043b90219204e4594a04a233abdf89db73",
+    "store/4c8d39856bd8935686e9.bin.z": "4c8d39856bd8935686e9fce43e914a2214ed037fc6bd5298bdc3a784df4f91d3",
+    "store/4f76177789fe2862c465.webp": "4f76177789fe2862c465607872de7604381d38f271fd568c011ab3d8d28768e2",
+    "store/502d6cf8099cb40b5195.bin.z": "502d6cf8099cb40b5195792e725691ec3b3f38516295f2b5921eee124eb4b4b8",
+    "store/50fdbcecb327d7af993a.bin.z": "50fdbcecb327d7af993a1119ee9ed0972f7de256be0440382a8080affe9b6d3c",
+    "store/52180b65986a5c7b6aad.bin.z": "52180b65986a5c7b6aadafbadd101e0b914845db4a8d09e2704677c1a014d755",
+    "store/5227ff19fe39fc258cf7.bin.z": "5227ff19fe39fc258cf7a13eee90b852547ff313d9788765e835375c6a289801",
+    "store/5289664e789a3252d845.bin.z": "5289664e789a3252d845c7c2b9571251a6a8bb609c3c23e5746c6987fb8e4d5e",
+    "store/529804b9e8e1152a4a27.bin.z": "529804b9e8e1152a4a27c76b5ab858a9329c0746143e2a4ffbae7202d4e25cd0",
+    "store/530ed1f1d9c3ea210bf7.bin.z": "530ed1f1d9c3ea210bf7182aeab1641953ab088dcc6d6609f404d5464ce58681",
+    "store/536a2ffcaa3a408f374c.bin.z": "536a2ffcaa3a408f374c658db56477c09b81dd0cc50d5c4129d52bba2de182be",
+    "store/53edff827630f3f0117c.bin.z": "53edff827630f3f0117cb4e24782006e33319c9ff3273a1cfa2ad7bb95ffc5da",
+    "store/545d37d80d6061213394.bin.z": "545d37d80d60612133940b16c572e89ec895a5343c08c7d81755ceecf52e106e",
+    "store/54ec24e8547273f4a4e9.bin.z": "54ec24e8547273f4a4e9bc3ff44b3e8cedd3c8f671fd5ae1281e7d4866c59d8a",
+    "store/552471b31d05bacd23c2.bin.z": "552471b31d05bacd23c24687c2596123023106ab15d4ab1748dee6593cff49f2",
+    "store/5644207ab4e19089a90a.png": "5644207ab4e19089a90a3c0b27c0a29fe5759395165309ddff87c6857a3446a0",
+    "store/567ba09f4828d527b7d3.bin.z": "567ba09f4828d527b7d3c9b9f7f41f55b0c9f3cd80e0df4b924788a0a9c6499d",
+    "store/568a18de63837c042ead.bin.z": "568a18de63837c042ead1b7763ca72f92c855c5e241124d4bd7ed4578f54d7f5",
+    "store/56b6f5d5da56d6f2476a.bin.z": "56b6f5d5da56d6f2476ac8cc39f67aa8344c3146ebd32e5f40952e770ab4234a",
+    "store/570417e365974d2ed35b.webp": "570417e365974d2ed35be37b89e7defa4f4f41f757a4f958fbdc9e8d5bbad333",
+    "store/573d6fbd82b39cc1d693.bin.z": "573d6fbd82b39cc1d69300ac957b506a0ecde72dbfb60cbf21684b9d38d3e177",
+    "store/585a314911d8e21cba94.bin.z": "585a314911d8e21cba945c15b22d1c7242d58cb337c8062c0b90ebca8c76dd74",
+    "store/586372d2e9b35d757081.bin.z": "586372d2e9b35d757081b444e577c9b5b2858da6ee7fac31c5b6f1b241e5f651",
+    "store/588f05b68032d732e348.bin.z": "588f05b68032d732e348a17703b5934ae0d063313bdce961072b02c940132328",
+    "store/58971f71b3db6e0dabdc.bin.z": "58971f71b3db6e0dabdc93f4b6517d3cc332644a3d05f4a34f20260362926437",
+    "store/58a83208a28e0bfcb71b.bin.z": "58a83208a28e0bfcb71baf563ef324620bc07504cc562787b8f731be1ab5115c",
+    "store/59245a2bfeaea397ad04.bin.z": "59245a2bfeaea397ad04390e454d8d4b970f6377cc18239c8a1a81edfe97fe04",
+    "store/599ae6c6111058d8b0bb.png": "599ae6c6111058d8b0bb0d8ef0a7b631a386fc96f26c77b8970790dad6996e57",
+    "store/59a20b2217fbcf16a8f0.bin.z": "59a20b2217fbcf16a8f083c6fc55b166c3badfa394231ba83ecc8fbf868450c8",
+    "store/59c6a80d4403a83c0de6.bin.z": "59c6a80d4403a83c0de65b0e84906764b8e1b4272f9e071c33d46e76a145ad07",
+    "store/5a11124ac671d9c68e14.bin.z": "5a11124ac671d9c68e1475fb230db35c1d6399b80b3ae4c6d445ae12f6f10da9",
+    "store/5a9aefafd4049a9c90f4.bin.z": "5a9aefafd4049a9c90f4671574dc93a92f6019df4c8db993cc07e14a21bfb816",
+    "store/5ae4bd6cfa2f6e4c9554.webp": "5ae4bd6cfa2f6e4c955469d654d4df4d133e273e3ed14158d5c75c111c884e2b",
+    "store/5b550cbf0ed663ea7c21.bin.z": "5b550cbf0ed663ea7c21b8ec2eb6eafce7f8d458388ffb27209978dc4093ea2d",
+    "store/5bc1b93ab1afdda325bb.bin.z": "5bc1b93ab1afdda325bb74236f7a63d9a6ca35659fec617ddeb83afbe7ce37ce",
+    "store/5ce43184d301733d299b.bin.z": "5ce43184d301733d299b17eb3e2c6f1b1744ee1a00e6d9683fad0c3700fa9577",
+    "store/5ced2c6637f386e2e90e.png": "5ced2c6637f386e2e90e9232fe69d8d852e9515ac015162d43193d7f095316a0",
+    "store/5da6285db85b641c8d18.bin.z": "5da6285db85b641c8d187a4cb1bad381834b594f3c1ac1a15eedb9683e8f73f3",
+    "store/5dd0bb7a23227469a3db.bin.z": "5dd0bb7a23227469a3db1e2f15d8ea47607ae95fa6bc9ed76e33a81babe9916c",
+    "store/5e083f58db9e60522ba3.webp": "5e083f58db9e60522ba34e134c4e3c46d0df5a1347ae7c7ba39507e9e4e00be7",
+    "store/5e29f490e0eedfc22d7c.bin.z": "5e29f490e0eedfc22d7cbd2baf6c6c1d634c19b3239df851ef334a018b176d63",
+    "store/5f0c0b17f6c9c99c21e9.bin.z": "5f0c0b17f6c9c99c21e9a30a47476438431f1f786903639cb672ee6674ef284f",
+    "store/5f914efbf5f21faf7fd1.bin.z": "5f914efbf5f21faf7fd168f3f40e46e6be622e780a3e8487e50005349425f0ce",
+    "store/5fd5b9226db41e6a6d07.bin.z": "5fd5b9226db41e6a6d07dec00f876ee6b87e9700a9c537a47b9dd52db7b60c98",
+    "store/600c8dcc06ff7c10fffb.bin.z": "600c8dcc06ff7c10fffb4ee7fedf1bba19687a7d4262db0814a097b6b98937dc",
+    "store/60b04ea1784de72bb97c.bin.z": "60b04ea1784de72bb97c4fa8d8208aa55f21041fef444727fea13f649d632211",
+    "store/6235784932d7e10cfff3.bin.z": "6235784932d7e10cfff3807376d131f647bb5e14f25681b7610250cfc6229004",
+    "store/627cca112c440cdb263c.bin.z": "627cca112c440cdb263c450d448389b25aad6ba959fc8227a2a1fc60ed25c93b",
+    "store/63053bce70790831ff15.png": "63053bce70790831ff15ba3ed71a2361f3ac3e3687ab0cca1e5e9b93a0a743aa",
+    "store/639ccd51bf239746bbb1.bin.z": "639ccd51bf239746bbb111989a6930c7a11a8c5c32786e55aab79b7aee387165",
+    "store/63b24e12f2dd29d8bbfb.bin.z": "63b24e12f2dd29d8bbfb213c59c98f1499f0d914d3fc1b6293ba0984b4041478",
+    "store/6434f54eb5d6fbc466c9.bin.z": "6434f54eb5d6fbc466c94dd1533f61d18ede0db0924ad5b65f3dd6b15ac87070",
+    "store/65028c7d4c75ba5b598e.bin.z": "65028c7d4c75ba5b598e9feac3e7debeaeef1f90fcb9303aabbd6914a2de6d13",
+    "store/658f1f46b63b4a354d11.bin.z": "658f1f46b63b4a354d1127d2b3ab221d1e25d1edf411e893159d40e42571540f",
+    "store/68a3f3edc42d76c0a027.bin.z": "68a3f3edc42d76c0a027af10f6a6e010b8aecca3d14797afeb5367c24e7ca4a8",
+    "store/69c4359f70110c1c0b5d.bin.z": "69c4359f70110c1c0b5d7835c5bb18b9149c74099120ad4776100c2b335c64fb",
+    "store/6a58f8a80350d268d914.webp": "6a58f8a80350d268d914923795779f24c830f6214d472e67d5782f641843e450",
+    "store/6a74fe0026b38f573ab2.webp": "6a74fe0026b38f573ab225739a5a89d5a8683f1f5b7a89f4803a659335aa3e9c",
+    "store/6c542a09a2a37def279c.png": "6c542a09a2a37def279ca61e2b998a267cb71091b2a5ce645f8c9bff46c909c7",
+    "store/6ccbce1e8de5f89ce88e.png": "6ccbce1e8de5f89ce88e4c85c858335a9abb8b2c77b937df4e9a5cb8aba21aba",
+    "store/6d9bc166fea255a4d06a.webp": "6d9bc166fea255a4d06ae797fa44c8132d42ce7880817248b4242e6654911af6",
+    "store/704cebf238876644d3c9.png": "704cebf238876644d3c9a659662d9bba59f3f330a5148114cd3902e6b7d3bd1c",
+    "store/70a2dcc8db1bf1509363.bin.z": "70a2dcc8db1bf1509363cdaefa80ca71489608fddaee3a1a69452b7b03595f65",
+    "store/70a3307890f483310b62.bin.z": "70a3307890f483310b620b7efc1b16b93acfe4fbd776e3504dafb49d60e26ea3",
+    "store/70d9e075bafaa5a9add4.png": "70d9e075bafaa5a9add4d3e1c5bdaf6f7d9ac78dab5ae85e1a1bedcd12fdae3c",
+    "store/717f0e8fad388d6193e2.webp": "717f0e8fad388d6193e2aa381b1a6737273f560a0fd5acef27b241874bc1e86f",
+    "store/72bf4ed1a13b6e6d8237.bin.z": "72bf4ed1a13b6e6d82376eafd3faab2182680229d3d16be0b6ca8f3ea1a3a9aa",
+    "store/72d927d33b48afc30e9d.webp": "72d927d33b48afc30e9d3361f888ec71ae4ac7773128a067106ab8fe68f3c781",
+    "store/735b788111b0093cf407.bin.z": "735b788111b0093cf40703eba517da49a650433626d3dd6d018dacf450282849",
+    "store/7366f7bb0d0c38804360.bin.z": "7366f7bb0d0c388043607feaac81d9b62c8a4118bb69d7febe1ea40aa9821ab0",
+    "store/737f55fafb158bc1970d.bin.z": "737f55fafb158bc1970dd96ee957a4a85f98b9721835f94fd257be4652890934",
+    "store/7382961528c318530484.bin.z": "7382961528c3185304843d448527111b34841e23ffddd2e4492ba74867de2190",
+    "store/74026232893fa9b08beb.bin.z": "74026232893fa9b08beb4e39505939b7a1df22efd1e8608d26e7a85ab40ae6d7",
+    "store/741ed080cc5c1e0235e8.bin.z": "741ed080cc5c1e0235e8646aabdd05d7953d5002a5c7faf71968f83166d1f0d2",
+    "store/743ef2c1bd1cf292a2e2.bin.z": "743ef2c1bd1cf292a2e288eaf9979146ea6f7d9a320ff950bb28a22fe15ace8a",
+    "store/76a1b90597f74622f25f.bin.z": "76a1b90597f74622f25f859d0fbc26baddd1483046090006988834eeefb53821",
+    "store/76e05ee8618237e3aaa4.bin.z": "76e05ee8618237e3aaa4cb54572a2f15aa14a8ceb1a7188e1ce9007ca7369c43",
+    "store/76e74ddc28fb99c612b3.png": "76e74ddc28fb99c612b31edea7d0913464b43d5bcebac133263c5a7ea4745a80",
+    "store/77745c7194e9f193a677.bin.z": "77745c7194e9f193a6770f3850e662a32728ec4212054e62e37415e0c8320ade",
+    "store/78e5f940e8eed44346e1.png": "78e5f940e8eed44346e184dd4d74cc1d614f8f8750cce3862c068e42a6f31ae0",
+    "store/797e79a4cb00abfb9fb5.webp": "797e79a4cb00abfb9fb5c7b6cafe94d42746e64a475bc317087140ca1ad716af",
+    "store/7985c9bd30d0e5c4e479.bin.z": "7985c9bd30d0e5c4e47966ffdbf927be9c14c1f0bc806efcdb2030238d57eb98",
+    "store/79f04e29c4a243908446.bin.z": "79f04e29c4a24390844601221a8b88c1863b24a0470ba35b675e760466d0765a",
+    "store/7a05ab562fc810c901fb.bin.z": "7a05ab562fc810c901fb2d929d6c12f564c75be3780fc97aac7edd480d8c76e7",
+    "store/7a3a5e770778d2d95d24.bin.z": "7a3a5e770778d2d95d24f006d5f4b3f5c8374de5bd2939cce10a125964833108",
+    "store/7bfa880d4fd128c26c3e.bin.z": "7bfa880d4fd128c26c3ebd5dc918419f120757937e6474fbc1fa899b7e05379e",
+    "store/7d71be2121456a8b85e1.bin.z": "7d71be2121456a8b85e1ace5a47dda7bf2352413f6687b27ce19cbd892478154",
+    "store/7e86774cd69c3ca61be3.webp": "7e86774cd69c3ca61be3dac4cac259c8a500e7820d46fec785eb04563d02aa5c",
+    "store/7f06f400e189836239ae.bin.z": "7f06f400e189836239ae3e1b1c06867bd5e8bb0652189e4394500125754ef7a7",
+    "store/80870ffba204a0819a7d.bin.z": "80870ffba204a0819a7d42bcc86b2ca1bd717d18a27083a7b8b121bf08aa0279",
+    "store/80a62049f0d8d46d8aef.bin.z": "80a62049f0d8d46d8aeff598632c939aeed50bc47d2433ead5ab34efb805091e",
+    "store/80fb6b93e602ba7613c8.bin.z": "80fb6b93e602ba7613c8a754766e9720b93751477d2562def5e5abe8f6ac8c02",
+    "store/820c2ef3d0b7a0d6304a.bin.z": "820c2ef3d0b7a0d6304a26c0d149adb6bdd74038c513e154a271a2f107bd6560",
+    "store/820f6d89a87c072c3a09.bin.z": "820f6d89a87c072c3a09d1330aa4fe7ef26f3239bfabcbb84a1253d2e326cd8e",
+    "store/82397dcc0d7dbe4d8a07.png": "82397dcc0d7dbe4d8a07f4097b852f6d87260153fe14fa3b7be10c21f202ea87",
+    "store/823f3be57ac9fdebf7b5.bin.z": "823f3be57ac9fdebf7b52b69b3615bc35419a57b28d278e16fa92627cbae004a",
+    "store/824cdc1ed5bf0a3115c8.bin.z": "824cdc1ed5bf0a3115c8ba3100a483a29c049c90c2b27c18cc6d4c1ae625b6f3",
+    "store/82ba75123c472d1fdd05.bin.z": "82ba75123c472d1fdd05bc20958d27f3c5416badebce9400baeab0f90fe28531",
+    "store/83b4a59012c169ed5376.bin.z": "83b4a59012c169ed537604fa6b18602c765ac6fc0a71176ee4bf78ac422e454b",
+    "store/84453dcfed1ad26cddbb.bin.z": "84453dcfed1ad26cddbbdaa8d51a13002dac6bd9cc22bda79e36beb9dccc8af4",
+    "store/84f3103879ece1e1a638.bin.z": "84f3103879ece1e1a6382f1122b37e1cfb6139e0a09b476a7f41c2ca77813a66",
+    "store/851d1cc8a0230f0d17e5.bin.z": "851d1cc8a0230f0d17e5ca4bfb6285297a6618ae517835534d8be44c791acd51",
+    "store/8592a92f7bc3e6dc470e.bin.z": "8592a92f7bc3e6dc470ef80aa5536638288aacea429736bb451309318e4ad527",
+    "store/8622d66e287cf67473df.bin.z": "8622d66e287cf67473df0a5e28e5cd27346adfca47c57d31cde744c3e80fc26e",
+    "store/86258fc4d387a607aa50.webp": "86258fc4d387a607aa501d9896077d82398446a6944c71e63ccfbd4208f0c93f",
+    "store/8647b3adcf669106e4bc.bin.z": "8647b3adcf669106e4bc9a1e804ba2ddd8a8715687da8977fbf23eb3653d9a1f",
+    "store/869d56bda274f42a93ba.bin.z": "869d56bda274f42a93ba2bd035071054df070ea6275f2eece487239125330804",
+    "store/870599626a6e494c665f.bin.z": "870599626a6e494c665f9b37d323ef8c92cd1bd8fa748444187767edac8d60ab",
+    "store/8899a4e0faca3de5a1a7.bin.z": "8899a4e0faca3de5a1a7ac588029b19907157509c3159e76f71143769ea79272",
+    "store/88a0fd8c77b6d0116115.bin.z": "88a0fd8c77b6d011611521f20373d5294d48a4eba2fca672afcdf979d71a0d62",
+    "store/8933025c3162bc38ddbf.webp": "8933025c3162bc38ddbf9de274d9b55fe5d747c9659a2a0b95b73d2cf54390ed",
+    "store/89ac3466c8e6135c9172.bin.z": "89ac3466c8e6135c91727e4aed2af7a3d70078d2f60c131a7aaaf4c18e20135a",
+    "store/8aaec93fd9517c4b8a47.bin.z": "8aaec93fd9517c4b8a470df8cb04e801cd6099a36e78998ca212e158f5d3bf6d",
+    "store/8b11c423fa6fc064bd32.bin.z": "8b11c423fa6fc064bd3211d6268dfd09bc84d6d4f6a3d5caae94e2cb46b58a64",
+    "store/8bae31cf315da040a9ba.bin.z": "8bae31cf315da040a9ba5ff4b5de52fd575dcfcc3885ac1d05fc5a0a38e4e8f0",
+    "store/8df0dbea25a162831e73.bin.z": "8df0dbea25a162831e7394430bd69991c64ac88efb1ca1b55c0a99f2bbf8c1c0",
+    "store/8edce6a357a06e06ff42.bin.z": "8edce6a357a06e06ff42d43f2b9ce2ced5b921a7d349564c0a990d51e1ca9713",
+    "store/90a0e00684c2c1dca0b2.png": "90a0e00684c2c1dca0b2d4ffcad04fa376b8839d6fc038968aedc3d5dc098281",
+    "store/91acc692515d54e10867.bin.z": "91acc692515d54e108678938f0a8b542092737ba9eb675d4e2da33ff0588117d",
+    "store/93150a3fdf7d309ca5e9.png": "93150a3fdf7d309ca5e94105c2a37794992ec785ed74d5b84e67d63c1aef98df",
+    "store/93a6cc1b514ce0613f52.bin.z": "93a6cc1b514ce0613f52d2af8fe82758e4d6e80159a990dc1babb72c2524017e",
+    "store/93da9d2404bf196e5155.bin.z": "93da9d2404bf196e51556e3d8ac77086d0adf64be1edf44083bb7989221feb51",
+    "store/943061e3b4816c05b854.bin.z": "943061e3b4816c05b854337a3fe04598a053ce888582e814c1e860e99a4c6dbd",
+    "store/945266f029c9fabd6fa2.bin.z": "945266f029c9fabd6fa2113453ae498462728ecea87662427922f76dbffb7eba",
+    "store/9474862b9e340bd38567.webp": "9474862b9e340bd3856708b4c727c75c61a4b8d9267fe593bc8d55ac533f28c6",
+    "store/94dbf1def77b9c76c00d.bin.z": "94dbf1def77b9c76c00dd23f3828977d7e1799f1be6d208af206b48f6b598644",
+    "store/94f464a6b1b95da9ba1c.bin.z": "94f464a6b1b95da9ba1c0890a78dd5c0689a0ecf486b87f7f3cc748fdfe11b1d",
+    "store/95a35cc2d762c1f9a13c.bin.z": "95a35cc2d762c1f9a13c587c826040870ca776553166632829dc98e84d84641a",
+    "store/95b2f5bf726b5dd52270.webp": "95b2f5bf726b5dd52270e98ff73e9e6d88729fd89b3fe40084c4915a7f3edd05",
+    "store/95c85b2dec675de63155.webp": "95c85b2dec675de63155c6e67c92f0c37b3558b956b08d000294f86ce5a16f25",
+    "store/964dd1e02f1c20070aa9.png": "964dd1e02f1c20070aa99ab291bbfe6465a13631070d989721e29b90d70a89fe",
+    "store/972f2a716146ce9ded37.webp": "972f2a716146ce9ded3718e7cd00505aac39ce5c5236e908c0ea75c6f10806bb",
+    "store/98010ff6276a34a0a2bc.webp": "98010ff6276a34a0a2bc1f585a80981fa4c03b68547e2c123ac7df27c19631ec",
+    "store/9848e2fdb8b1632c14e6.bin.z": "9848e2fdb8b1632c14e61ce29ed01f3b014bcec962c36c5af51fbd9c0805f2a0",
+    "store/986e4ccfecf7a109dcae.bin.z": "986e4ccfecf7a109dcae3b852783328cf8aa0f71520cf4116768d34a836bf23a",
+    "store/98c0a3778f2bdcfb3fb4.bin.z": "98c0a3778f2bdcfb3fb478d77a39d64d2bb3a204a27b140ce6ffff8743b8bf0d",
+    "store/993b861d1d9c991d29c1.bin.z": "993b861d1d9c991d29c1b16120ee9969a36eb7c1fbca269cbdc3131c5bd32d8b",
+    "store/995f0bcbddffb544370c.png": "995f0bcbddffb544370cfd390bcbd977a7e7b65378392098c0d57f5c86758637",
+    "store/996dfd89b67f899e19c9.bin.z": "996dfd89b67f899e19c92678465f4c4be8a67a7f175e74a91fb47aee48b2f995",
+    "store/99f509ffee27e3fef913.bin.z": "99f509ffee27e3fef913dadd21346c526770b804d3af633f41b8437b1cc83a1c",
+    "store/9a483278dea3ac45182b.webp": "9a483278dea3ac45182b82e9db8606952d17a94fcdf84d06c49e82e478de555f",
+    "store/9afc6dab95c74bc611b6.bin.z": "9afc6dab95c74bc611b69e880b662397739b3edd06b4ba2801d5aabd0b7c9373",
+    "store/9bc30acbdc3a36cc5117.bin.z": "9bc30acbdc3a36cc5117ae21abbd8b26aa78cdd87d81232276981697d39bc080",
+    "store/9c83e0c08f96d7c82095.bin.z": "9c83e0c08f96d7c82095abb54e040e83b084b54ca6ce602647efc018b6796106",
+    "store/9ca1e5d7b666023d3e32.bin.z": "9ca1e5d7b666023d3e328c1c0d04088980b6e400c424e2a4842754ac8fcfe1c5",
+    "store/9d8f28a738fe8f1a4687.bin.z": "9d8f28a738fe8f1a4687275f3b290b061fec23efd881f73cd01b9ce028a51a17",
+    "store/9e35714ababf72185eba.bin.z": "9e35714ababf72185ebabae1db3e2ceb455dab7a5f6d50669e67abed9e554555",
+    "store/9e6b728bd9820d6476bd.bin.z": "9e6b728bd9820d6476bd9bb6466f17e9b1ca98f44a4674c49fbd916962257758",
+    "store/9efd4189c67b08e9ddcb.bin.z": "9efd4189c67b08e9ddcbea92a7dd0a892999324e996f5263a85902f239474ac5",
+    "store/a082d76f2de053198f51.bin.z": "a082d76f2de053198f5146f2ab8bb6fec06a7228a53797e0f694a501d50ded8a",
+    "store/a0d0708f22864b0d3ed9.bin.z": "a0d0708f22864b0d3ed91b98a60b62aa43097fa01149594ab1136a5c1d254a68",
+    "store/a0e45a4938b9797484b2.bin.z": "a0e45a4938b9797484b2123f8b9e681d37f1949d95d278b0e6e5d0e55f2bf072",
+    "store/a1080e2f39c55b6e3251.bin.z": "a1080e2f39c55b6e325128b6f30cf7fe96d1e6acf94a4f106745c5353e62a1d1",
+    "store/a24475bd5cfe48e4ce74.bin.z": "a24475bd5cfe48e4ce74ed706209856458c31ca78c61cd59973a9a313bc3a7f6",
+    "store/a244841c6d322d7cb4ef.bin.z": "a244841c6d322d7cb4ef32780d12b5ee868992f4273ca4166e1fdb3b16a5d502",
+    "store/a366643bdefdc0439eef.bin.z": "a366643bdefdc0439eef5ec9a099e2c062557a3c11f7451466a4b0eb2774efb2",
+    "store/a369017588f1db597900.bin.z": "a369017588f1db5979002c66e73b039891edb87c9fa6ef70cfb36bfe3d1d702a",
+    "store/a3929efe3d1ac343d1f0.bin.z": "a3929efe3d1ac343d1f0c52e18153e016296833eb0c181d586df625272c42e58",
+    "store/a424303c70bc1b5d91e8.bin.z": "a424303c70bc1b5d91e8605c2345a1c5b5951a744f7e5005081059d975a1dff8",
+    "store/a46fdeda2a1c7052612c.png": "a46fdeda2a1c7052612c6a879a5fece9f35dda5403a55706796608a951f730bc",
+    "store/a4f11f73c2a2d1a6f874.bin.z": "a4f11f73c2a2d1a6f874291597cfb9d5c94704bf3b260b5437acbd8f3e3f2b14",
+    "store/a4f1cc15d84e4a2f085a.bin.z": "a4f1cc15d84e4a2f085abb08169a38c143045b4456aab46dd12a00fd98820c86",
+    "store/a5386243d8bb5d9bbcb5.bin.z": "a5386243d8bb5d9bbcb55570d3d71db69904f8af47a0c129ded8fe6c1494667d",
+    "store/a549e6f6420f888ce5ce.bin.z": "a549e6f6420f888ce5cebcd6b4e16e97d83feeef50375b27031daceebd21c580",
+    "store/a58e15ed8ad684c5f2e0.bin.z": "a58e15ed8ad684c5f2e07b3dd9659116c39a1189384fddd6d34381e1061c0a49",
+    "store/a5a8f3873c5794b5d260.bin.z": "a5a8f3873c5794b5d260fb53d1370a728a10819725c7ce16b664f047588a7aed",
+    "store/a6b9b2b63f080d3d9cb9.bin.z": "a6b9b2b63f080d3d9cb97d10d0bb03e663b155d26aaa1a0d7b44e99305e04c1f",
+    "store/a728ba968111c6dfb83a.bin.z": "a728ba968111c6dfb83aa142039cb513b58403bbcc565704ae61e27e56a13ebe",
+    "store/a7434b13018004b31230.bin.z": "a7434b13018004b31230ce86a31d1aec1516522d61a464e813bd62ff53462be4",
+    "store/a7abafe226b577ea2e53.bin.z": "a7abafe226b577ea2e53c60ae2706ccca06fcdc09127d098b8000c38d0400afe",
+    "store/a87737db4b5923545a25.bin.z": "a87737db4b5923545a256434d2a40e5099c33d7dc48a6dd566493e2b28debf1b",
+    "store/a960c9d13ca4717c481a.webp": "a960c9d13ca4717c481aa9a425bf102c4409abb09b2a302acdd97fce32fb6651",
+    "store/a99c9d5a5e2e1ca5bc30.bin.z": "a99c9d5a5e2e1ca5bc3064e36e8f55be2c48ab36325967724bff805f344ad880",
+    "store/aa2d9bac06535aa05b46.bin.z": "aa2d9bac06535aa05b46be2a580b5bf9221495f7c0178dcfd8eacd21c5269bb6",
+    "store/aa7329a2a4e8efbb55da.bin.z": "aa7329a2a4e8efbb55da5ca079df13ea86960cef43e888dc773e67bc0954a4cf",
+    "store/aa7adcabf80d25fc674e.bin.z": "aa7adcabf80d25fc674e2effc538bfe63a5e65eb77d3d48f5d01b91cb9d0c3af",
+    "store/aaf2e9bfc358317ff0ed.bin.z": "aaf2e9bfc358317ff0ed2d745a9294293d002baa00382380268cb1ad5c380c60",
+    "store/ab7705bd5e4dfd12bee3.bin.z": "ab7705bd5e4dfd12bee3137e495a0fdebe4798ef4180c9e93558460d3e873e75",
+    "store/abaf3cc4ba56243f372c.bin.z": "abaf3cc4ba56243f372c7306accc144617e4faf2ec4f9704d6e4a3d8bf7f8269",
+    "store/ac1a788d693287510367.bin.z": "ac1a788d693287510367e505694e601469f25812a0f35f6c6c6f2de94548fb9a",
+    "store/ac2b208dc4c74798b164.bin.z": "ac2b208dc4c74798b164fe47202b5482c8f458bd44a542e48f44e1dde49a7a3b",
+    "store/ac38ecfb14f92a96f9d9.bin.z": "ac38ecfb14f92a96f9d9344ac4ff13b3a60f992a846be1cbb0f2bac28b529be9",
+    "store/ac85d452afe82da5af9a.bin.z": "ac85d452afe82da5af9a9a61d32721ad81eb3dc459c3c1975863f335d2bf4737",
+    "store/ac9fe57fd055413881ae.bin.z": "ac9fe57fd055413881ae28eba7c6f14437901a4c25c60d007d6ba435c34d42c8",
+    "store/acc02b3b0c9cc17778ba.bin.z": "acc02b3b0c9cc17778ba774e7f555b39df27b78cf5e4140df045a7c92a0bf29b",
+    "store/ad0b4c8c9de49f360ad1.bin.z": "ad0b4c8c9de49f360ad19df56af0fcd5fb2459c864b8bcee337b8a61edf93e28",
+    "store/ad4d7bbcf97252c647fd.bin.z": "ad4d7bbcf97252c647fdcef2ee574d54cf0f2fa4aaca75c7c5eadae03b954e88",
+    "store/adc033c4921927c15579.bin.z": "adc033c4921927c155796e622b5ef872db8e270a3e298756b65fe2d8958cc566",
+    "store/aee6f5189d23df4a3c10.bin.z": "aee6f5189d23df4a3c10dfc1aac6e8414e36945a27e640965432dc0a8851cc74",
+    "store/aeea60752ddffd4ef335.bin.z": "aeea60752ddffd4ef335497b93defc5169fe203d6a41fd06b8e89fa4bf1c37b8",
+    "store/afaf910c6bea2f1492f1.bin.z": "afaf910c6bea2f1492f1859d4b42f317d8fe353e616f951353c3f760a93c3e76",
+    "store/afcc5d3eea2f3c834a44.bin.z": "afcc5d3eea2f3c834a44ee19c512462a6b23f6193695720dfe6c093bf9efa2d0",
+    "store/b016766fd9a08ff9ee70.bin.z": "b016766fd9a08ff9ee70fc5fc4c7071b11f7a70edac66c4de7c3abbacad6b021",
+    "store/b044836165af017b8e81.bin.z": "b044836165af017b8e811bff03026960ff67c4213add75db8150bc34862a903b",
+    "store/b0916ee4a477123fe903.bin.z": "b0916ee4a477123fe903cb8124e3fae812e8e4f4ac0dd1a583642c5f1a4caef5",
+    "store/b0e6f449907019291eda.bin.z": "b0e6f449907019291eda2cb7d60a0c1e339d857d172da5985fd74c882b48ad30",
+    "store/b1014ea1256b383ca0c8.bin.z": "b1014ea1256b383ca0c8da0bee842aa3d32da8c5dbe1b123c26bf9a3d0c13590",
+    "store/b191d8d74e239d2a59af.bin.z": "b191d8d74e239d2a59af10a525600ea83a2a6216b0936f6801b171cc21912bd0",
+    "store/b262fc78a5bec04799b7.bin.z": "b262fc78a5bec04799b747c3236ea4fc0f7d71eb0b4c366fc395b3ea2cb256c0",
+    "store/b2981bd7c8a29ccd32a6.bin.z": "b2981bd7c8a29ccd32a652a5d0336b55ecfa9a22725b99a3d07b7c7cdcdebbb9",
+    "store/b30b14a9a94f356e2b25.bin.z": "b30b14a9a94f356e2b2536550f53b2bb4d14378008bcceebca113cf000fed15d",
+    "store/b33472ab8863a2f994fc.bin.z": "b33472ab8863a2f994fc15191f1d1cd29136d25814e8342f0327b26cf6876559",
+    "store/b42cf07e0f225ad8ad68.bin.z": "b42cf07e0f225ad8ad685f0aba667cee0482b85ac4093e0b577f24da392411ea",
+    "store/b43b01f21f0c0cdec1bb.bin.z": "b43b01f21f0c0cdec1bb1211a474c1af664b3ccd33a41bdae24e3f3b1fffc2a5",
+    "store/b49eada68f63536263ea.bin.z": "b49eada68f63536263ea393471957261a0c1e24d8e6de660cb20cbc19258682e",
+    "store/b4bb44bdc8bda6f3a185.bin.z": "b4bb44bdc8bda6f3a1856ff2f2c2d56ce41c49b11af1cbb49d7956fbab761290",
+    "store/b5626be6f35479f61455.bin.z": "b5626be6f35479f61455de0fbb22153def05ad5be31e24803520b912a1e7d3cd",
+    "store/b5edd961ee94dd8d327f.bin.z": "b5edd961ee94dd8d327f116b1e607b11cd80cda07e08c4232a3d1ac578997afb",
+    "store/b6caf5f1bcf5e48dc387.bin.z": "b6caf5f1bcf5e48dc38734d69da19a91cd493155fa6229f7d76fcdd5c885654c",
+    "store/b7596ea4228ebfe116dd.bin.z": "b7596ea4228ebfe116ddfd4de659e223b86cfcbc03ce971a4dbe08d19fb3a160",
+    "store/b77720fd9e85ab2c8916.bin.z": "b77720fd9e85ab2c8916d355e9d040fe78626aca2e8af07722a1447953e94763",
+    "store/b787cb39e68d84fe8dc7.bin.z": "b787cb39e68d84fe8dc7d7e0c402b279f5783078245555b93e3bfb0770702a0d",
+    "store/b84f32d981c4a34508ac.bin.z": "b84f32d981c4a34508acc116708516510e8735c63addfaf6eab111914acb35bb",
+    "store/b856dfdf8e8b377e3723.webp": "b856dfdf8e8b377e37238f5447d413d5939e2a6335e7f47a754ad431a0992368",
+    "store/b88d3b91e50db0a039e4.bin.z": "b88d3b91e50db0a039e4f58b2a61c05012171ca5bab178f848db60f1f548c883",
+    "store/b9e8fa57ab40dd9b9cd0.bin.z": "b9e8fa57ab40dd9b9cd0897d2894004a5c821ef4b8ee6b5e3a2b41b57aa356bb",
+    "store/ba571126bf115821da57.bin.z": "ba571126bf115821da5783b600553c0efb1369029b6ab0d3f197aa3a388d3b94",
+    "store/bacdc4f5644488fa7cb7.bin.z": "bacdc4f5644488fa7cb733fe71910fcc6cc0a51dcb08891fa6a9020f834e1a24",
+    "store/bb03b2a21b2ae4080718.bin.z": "bb03b2a21b2ae4080718b0ecb55d6870289f5da32a67d873ebbd4501019ad8a3",
+    "store/bc0384515c52b86bcea5.bin.z": "bc0384515c52b86bcea526be53ba050305a3b45bb4d8becd8f1061c2806fd8fa",
+    "store/bc0dddc828c7f53c3cf3.bin.z": "bc0dddc828c7f53c3cf31757199fee253ff4c6c1e28359a3a54ddd08047bf9c6",
+    "store/bcf94fb15ce490f5ed7e.bin.z": "bcf94fb15ce490f5ed7eaca5581501b426f8ad56598af1b19bb6dc5520247e2a",
+    "store/bd112386558968fb7650.bin.z": "bd112386558968fb76501d281a371e27587b0d68d128c3c87639f1b55663e9fb",
+    "store/bd4cdefe894de294d322.bin.z": "bd4cdefe894de294d3225e2af70a9bd2fbefc9492647ab0c080c997fd96efdd3",
+    "store/be65cbd511e7c6065104.bin.z": "be65cbd511e7c60651046aae0bbbdb41b477cc5b32864b0d281b66da6fabcfb8",
+    "store/bee07f2aba91400c476d.bin.z": "bee07f2aba91400c476d6c2421a012adb0d4cf864bcd5e15898abd0d01403203",
+    "store/bf8ddbd942edb2e2bf8a.bin.z": "bf8ddbd942edb2e2bf8a8f76ed28305f6cf7d8e121c313898cbe5706131dc6a6",
+    "store/bfa33711b81a78ac34ff.bin.z": "bfa33711b81a78ac34fff4c58cf05a9c28452883bba0e35ff061b45dd2e68559",
+    "store/c03936aa521b63069d56.bin.z": "c03936aa521b63069d56a7add57f68e5c67820b759c438853710731a396008db",
+    "store/c1206a10f08f9c4e373a.png": "c1206a10f08f9c4e373af075a0020d2f7cfc9c89240d9151932e7e27953688a6",
+    "store/c126de354d71f2ae4213.bin.z": "c126de354d71f2ae4213ca19c91a408cec5a78a1414784d9b16b86734463125f",
+    "store/c1a408a3dbc0b1d959e8.png": "c1a408a3dbc0b1d959e87406a6fe4dd73c081169630180968531f90d9284e6d4",
+    "store/c2d805c96e58ba39e235.bin.z": "c2d805c96e58ba39e235a21f75c7bf500d694acd087652f3000f2ccfb05d9e26",
+    "store/c32ac5fab63c8c0902e7.bin.z": "c32ac5fab63c8c0902e79d4a8acc20080aa4ade1e2a939c1e70af1a0b23844c5",
+    "store/c38335ea9df2de80d805.bin.z": "c38335ea9df2de80d805b19f8db42605c631344ff9be371b9a21b3a2ddc320f0",
+    "store/c469b1a805b8375813ad.bin.z": "c469b1a805b8375813ad0a883e64dd461714edc680ef425e0de779d18ed94aa4",
+    "store/c49e508dd145f7dbbc93.bin.z": "c49e508dd145f7dbbc9345eac6db64f5416a396165e0a67dddefde2a82910114",
+    "store/c5017bdd5848a325c685.webp": "c5017bdd5848a325c685e308da6ac691bfc77e0c6600b85c468735d8e6ff2dee",
+    "store/c52ae239bbf63a2ca331.bin.z": "c52ae239bbf63a2ca3312d67a2690238ac0f2aa02b40b78e689b730123f7734e",
+    "store/c7048974c03a2962fb10.bin.z": "c7048974c03a2962fb1052ae098a7c2840850ddc9ef6a99ea186a7bd766387c1",
+    "store/c7e9d58eaffe44a49866.webp": "c7e9d58eaffe44a49866f3aaf3fd31318651426730440c3dc9dbb9cbfb448425",
+    "store/ca3720b0f485cc6617b2.bin.z": "ca3720b0f485cc6617b2a6b4740f2508f131472d049fb6a39e32b99755df35f9",
+    "store/cac6c5f496fffd7de0ff.bin.z": "cac6c5f496fffd7de0ff96540070ecd86165dccdfbe552d6233f1508007f9e4d",
+    "store/cb304d3e06bab3170fd0.webp": "cb304d3e06bab3170fd09e9cb08939df97b118e9ecf7bae34c7c5459180930b9",
+    "store/cbf788a25902a1e1af9e.bin.z": "cbf788a25902a1e1af9eb59c303ba8921db41c4621679f6acaa3bc0cd660afc2",
+    "store/cc5e54a5a0f3cc3c9cdf.bin.z": "cc5e54a5a0f3cc3c9cdf27cb2f7c0980181f70067c152f90fe1c6cbb9f02bb6e",
+    "store/cc9e53cda09b65b70096.bin.z": "cc9e53cda09b65b700963006ac10dc0995a60da2e4f9c1ce6e01214d1c339d9c",
+    "store/ccf7c87aa69cfac608f5.bin.z": "ccf7c87aa69cfac608f5606197f7b131ce43256a6e01e290310c72d7d12b59c1",
+    "store/cd08528fb6c2c2ba2007.bin.z": "cd08528fb6c2c2ba20073ea620a7053bd3661313aa9866ab4d115c213e2ba17e",
+    "store/cd177d8f174b38d639fe.webp": "cd177d8f174b38d639feac8ccb48682f57228fe8d28f59d5162a2937da61a5bb",
+    "store/ce87f3d2a2003dddd809.bin.z": "ce87f3d2a2003dddd8094441e7e1906eb14000e00425b6b184a2952471412e7d",
+    "store/ce98761ed8593bb12f32.bin.z": "ce98761ed8593bb12f323827239f9e94fcc592b01842f5b3f87e98a2625ee7e0",
+    "store/cfe7aec0fbfc655dd25d.bin.z": "cfe7aec0fbfc655dd25d22f698de3e8e780455e6b5410e9d39a675b6b886f542",
+    "store/d0f555c6448122eb0eaa.bin.z": "d0f555c6448122eb0eaa1de7c60f08e4e1e799025de17893c5e19e2eaa634058",
+    "store/d0f62744bb0c9ee4fb07.bin.z": "d0f62744bb0c9ee4fb079b08c117a6f5b7b562f2011434fb49ecb8f45efe3f2f",
+    "store/d14780e97c1f030408e1.bin.z": "d14780e97c1f030408e198c236f6fb5b61a311763f43d82678e0784e8d3d7ae3",
+    "store/d2978c88537699016c91.bin.z": "d2978c88537699016c91df095e73e6df06898ebf6fe49ea27734831b849db55b",
+    "store/d3286f6d3bfa51d2a33f.bin.z": "d3286f6d3bfa51d2a33f2076b1f521283fcf2ff9315353c2ceb1a4462095949d",
+    "store/d341de451422b88b961b.bin.z": "d341de451422b88b961bfe274a2280603932a6f892bf3c0b4659ddad5af2d4f3",
+    "store/d42a1320c59ef26b8cd8.png": "d42a1320c59ef26b8cd8f1d048e8e0194a8fbb7a41de1d17b6b3a74d16cb7c41",
+    "store/d565bfef52ada1c41cea.webp": "d565bfef52ada1c41cea4f39be067fa2c5a7f5329f97a7963d9d4a36ff1bb556",
+    "store/d65b0dd58ff4de9524fc.bin.z": "d65b0dd58ff4de9524fc828960db66822bcb4ea890d1976c2e0ccb96512da506",
+    "store/d75c3abc4761a00d4205.bin.z": "d75c3abc4761a00d42059eb6dfe801b5272e18f97a5534308ecddfae6d9cc522",
+    "store/d834d142cd4ce3c61add.bin.z": "d834d142cd4ce3c61add29e3d71be340b57c8e31c65725e1c0b3b1319cc78fa0",
+    "store/d8b3c8db2eeb92ded9bb.bin.z": "d8b3c8db2eeb92ded9bb5a7743194de335466cd1df91e69d6ae89d51ef22c1d0",
+    "store/d95fb1312fa1661e8851.bin.z": "d95fb1312fa1661e8851cf563a29837d99ca83a76af6b0ebdd5614c237ed5f2d",
+    "store/d99a159bc301dd48f362.bin.z": "d99a159bc301dd48f362f396499f4d3a2d69492cc5b2bcccb4987f9272e7c908",
+    "store/da729d00588409e8ea4e.bin.z": "da729d00588409e8ea4e0f0b601ced70185379b860feaf44b1d77e0e68bed6ca",
+    "store/db4b19c5334ca8858105.bin.z": "db4b19c5334ca88581052dedaa10b1411f0cfbe9d29f6262b3d5311897197ce7",
+    "store/dbada6cf9fbdbeecfdfb.bin.z": "dbada6cf9fbdbeecfdfb0b79e33458e7e3b392760c5717a663425ddbc3d6e394",
+    "store/dcd42b8728b9f1fd4902.bin.z": "dcd42b8728b9f1fd49027bacc529a10fde9fd35476135142eb91346c402b1677",
+    "store/dcdb0b59fdc7975a3950.bin.z": "dcdb0b59fdc7975a395030d924b6c71e5ca74b258b4990952e216c238a58ea84",
+    "store/dd67110c51c78504e3ba.bin.z": "dd67110c51c78504e3baa3048a823ad867e06456ec16e4b1db8ed9d188180be4",
+    "store/dd6dcc906a647973cd7a.bin.z": "dd6dcc906a647973cd7ab77439596379c4c39dca2f2054edec7ff2c7c5e3e698",
+    "store/dd8e52552286dcee004e.bin.z": "dd8e52552286dcee004e728ccd632032de3058f0c2c6d7780babda9f5732a0ae",
+    "store/ded997bb44915829f05f.webp": "ded997bb44915829f05fee71caa099bc14c570b2923b2e857dccc711ca13e3e9",
+    "store/df4791f7f3e0ad20210f.bin.z": "df4791f7f3e0ad20210fe66018349f11c020bb3e101a29203669c16347aab929",
+    "store/df9842167356565c80d2.bin.z": "df9842167356565c80d20533720a5bca1b552a4816d94b0e449342d76c2e3540",
+    "store/dfcd0f138abd78ec336f.bin.z": "dfcd0f138abd78ec336f6ff399971508d6adcaffe6ebd9266a446222085a222c",
+    "store/e01b728ca265ff3e8fb5.bin.z": "e01b728ca265ff3e8fb502cff91c2520216f473e707a945fc949e300b4f0ee4a",
+    "store/e117caf163b8dc9cc50f.bin.z": "e117caf163b8dc9cc50f7856ba0990a942a0407c9fa534b2fb7a1ae9758656ee",
+    "store/e156227fd44b3ee9288c.bin.z": "e156227fd44b3ee9288c3c0a44ee3d87ca2b8b006ca0957fd6f09e876d1e110a",
+    "store/e2204faabfbae2c72678.bin.z": "e2204faabfbae2c726786c18ec62f391ad9afbea8a30517b357616f31d9fb68a",
+    "store/e22943f2a090bb6f1871.png": "e22943f2a090bb6f1871b8e385df8dcb89accef04ff481bc9f10c7539c581a16",
+    "store/e2488ff3411493e17eb2.bin.z": "e2488ff3411493e17eb291b331f2b10f174aa4329a59d86b0718c2e9306a82fb",
+    "store/e4267968bb141c38c2a1.bin.z": "e4267968bb141c38c2a189a1eb733e80ec4d3187794d6218b4be49fd0906d812",
+    "store/e48f2345b2091f2b2cdc.bin.z": "e48f2345b2091f2b2cdc964a7167f63ae54d7dbce1840fefe24fe5bf0eaa5cbe",
+    "store/e4a04fcde01bfc7f7f8d.bin.z": "e4a04fcde01bfc7f7f8dd4eaf38e1a86457fdbd642890357e886d98e04a8584c",
+    "store/e4bfd0022da9c880096d.webp": "e4bfd0022da9c880096d0ac4cfa696952fb54be2c7baf4de087b603cb632013c",
+    "store/e4f1257de9deb4ed68b9.bin.z": "e4f1257de9deb4ed68b940596261e5e0c700cd66f336facda7eaae1bb64813e9",
+    "store/e55f8dfd53af1759f5c0.bin.z": "e55f8dfd53af1759f5c0c8b9f5e99f90f017d6e7ea6c56343125671d226f2fae",
+    "store/e58cf4a69a1baae5ee08.png": "e58cf4a69a1baae5ee087eed2e3a3ae69d423d7be7b6a8a8d79e7bb16557b2ae",
+    "store/e5b216d68d66a8fb080b.webp": "e5b216d68d66a8fb080b69164aeb1ecfd478c00fd2b3587cc8f52185eb12a11f",
+    "store/e5edcf889a522ec25cea.bin.z": "e5edcf889a522ec25cea0991f2cb1f4984f669ad3566775ed3d74b185bcaa15c",
+    "store/e64e12c9b9909a36d668.bin.z": "e64e12c9b9909a36d668943c1838d6ac2b9885a2c8e08d567ffed0fdb1e190ad",
+    "store/e72b414f8875a3a1f3d1.bin.z": "e72b414f8875a3a1f3d1360125afe666811e558d42acc11234abf5a8df83f9c3",
+    "store/e789f74fdc8992319496.bin.z": "e789f74fdc8992319496a04c92bab95e3a20c11026a298f6fe83b7a9715990d2",
+    "store/e81dbeae82cb0a29c93b.bin.z": "e81dbeae82cb0a29c93b6e79f97876fe1c2359956822b4855ca308fc50cd68a2",
+    "store/e83417ca9221b93a79ad.bin.z": "e83417ca9221b93a79ada2df86a5cf05eaeb01f85285c63ff11c6ed3a9ca9a02",
+    "store/e8fcb0e0bfa837099652.png": "e8fcb0e0bfa837099652d0d4e8f69a9dec7def6cbc6c11dc002dd5b9d87dea5c",
+    "store/e9eb08536256600b8e6d.bin.z": "e9eb08536256600b8e6de2c2b21830beb35253e2b54ea7eec470db812e71ec27",
+    "store/eab3cb08671878f4fb4d.bin.z": "eab3cb08671878f4fb4d3a6d35b45d465fc7d925c7f1e9e11c4ccda137611669",
+    "store/ebf3e5769a8adc25cb47.bin.z": "ebf3e5769a8adc25cb471fcdc2735099f55bc28d0cbba8a6bc6af445eb441cd4",
+    "store/ec3970b027dea36446c6.bin.z": "ec3970b027dea36446c67dc3be3eb467a1ac1b5ff8ce9cc3462703c0716c3fca",
+    "store/ec8e5e53e4be60b2c11f.bin.z": "ec8e5e53e4be60b2c11f6d581fc65f4eeeff88dc8a0d56280527e9ba010f7327",
+    "store/ece91ec76465cfc74a54.bin.z": "ece91ec76465cfc74a549eaabdfe0adf536153e87dd979f3e55b4ea1823cb51f",
+    "store/ed3ef231606dc83d4fbc.bin.z": "ed3ef231606dc83d4fbc77421070418a9d481d74031cc70cdaf68eb6b7588240",
+    "store/eeaf30a1c13cae446fa6.bin.z": "eeaf30a1c13cae446fa68713124065401087faf84c8096d7b6ad39411c76261b",
+    "store/ef4387afad411a0a2dbc.bin.z": "ef4387afad411a0a2dbc0b2b39fe3d6c7e2b11bdb6f4a3663255f2d39b9623ff",
+    "store/eff3dee79072694083cf.bin.z": "eff3dee79072694083cf5881751e78eb3453c229a5020130c87fe34277464dfa",
+    "store/eff7e78e4df01a011b8c.bin.z": "eff7e78e4df01a011b8c6bdcc1b8ea6d8432352235c6e07714e531ed6d8d0cb9",
+    "store/f002081a20ebc8723558.bin.z": "f002081a20ebc8723558a3f9df028d149706f84290f178f28af51babb5f592d4",
+    "store/f0ead98b29c345a6cd86.bin.z": "f0ead98b29c345a6cd8687a1e1d6c6f66a9df275c4811085d9fc8416670230f2",
+    "store/f0fdc749cb6d786aca77.webp": "f0fdc749cb6d786aca7728a0511c9240489f6376b89fe089046f793a1a1c1707",
+    "store/f101e203ffa3602db5f5.bin.z": "f101e203ffa3602db5f5fd215fcc406e870d0d44ea8e7e6a3e0e6e53d9d7f6f8",
+    "store/f118c37b3aaecdd10d1a.bin.z": "f118c37b3aaecdd10d1add62606baa190f74d4ec5bf65972ffacd6c7eb91bbaf",
+    "store/f1318c297b9ce033ffb5.bin.z": "f1318c297b9ce033ffb55364d8c1ebdaefcb7ed986ef25c9eac71ffe1634bbb0",
+    "store/f1cd38a76130cbf0f5e6.bin.z": "f1cd38a76130cbf0f5e69c4e0fd5a29ff24d94e5dc251e0512607796fdb2fc6e",
+    "store/f2c7a07c61a4250d892d.bin.z": "f2c7a07c61a4250d892d22fe6c0c412f2114d2cfd595a40a63ad116b58358e31",
+    "store/f301dff721725afa0209.bin.z": "f301dff721725afa02097afe26fc6f39f654e932e3449889f4d3c0e5dedf7bd9",
+    "store/f40763a0df3462249fc1.bin.z": "f40763a0df3462249fc1e6cb2409817a3f2cc0269e17758dcb3e864202cc8af9",
+    "store/f426692adc3486d99ebb.bin.z": "f426692adc3486d99ebbc0a8f14a62f73cf53b39e9e8a1f550a6f050ad208ef0",
+    "store/f44266d819b5d0cfcc5d.bin.z": "f44266d819b5d0cfcc5dceb1290fa689cf8d156cebb0b719ff19d6598484d1e3",
+    "store/f4b2de19b69136100817.bin.z": "f4b2de19b69136100817fe4eee1d38c5bdd6ae53ce1feae782c9fafb4b6a4c11",
+    "store/f5946f43dbe41ecb7c81.bin.z": "f5946f43dbe41ecb7c819fef5ca8672fb819d596029fb420e15add91a07d5089",
+    "store/f5a5539b6c71e23ba231.bin.z": "f5a5539b6c71e23ba2311169581b30717446f28becbc636238c9a3aba812b41c",
+    "store/f6ea02cd14d034f10ca6.bin.z": "f6ea02cd14d034f10ca6ccdb44dc620f651f19d8527ef4d3c68cd926d7babe7c",
+    "store/f763b0bf29c8a70b50e5.bin.z": "f763b0bf29c8a70b50e5d510ca7c108a889a7da4effbcce8e7d2dbc6c5d51083",
+    "store/f7671de92bf63ca24ed6.png": "f7671de92bf63ca24ed6fa702f7be84329cebcc03e6fbc653026e0eb1b290f35",
+    "store/f7b73c3ab23d9fbede79.bin.z": "f7b73c3ab23d9fbede7957188b3fe0c8df287198633974c217c3ca777f29a759",
+    "store/f81dfb83e161278d7420.bin.z": "f81dfb83e161278d7420285e255ed6e1efc72faa76bc19f7fe97be0583d8ef99",
+    "store/f824c4b27cc0f4d3fb61.bin.z": "f824c4b27cc0f4d3fb61ec13981159efc0b21a8d3379da8fb7965945934ea03e",
+    "store/f86c5b62a8f02e7d3d1e.bin.z": "f86c5b62a8f02e7d3d1e7dfcb39db69c59eb5ba4569c6efc4ce9889ed5dcf622",
+    "store/f936d316b3dee80241e0.bin.z": "f936d316b3dee80241e083dece72b3a37ba2bd7db449953e3d9b4fc445108b3a",
+    "store/fa3264ed096ce63d20f5.bin.z": "fa3264ed096ce63d20f59f02795d89e050cfb9a482e42828fa86fdaefc9544f0",
+    "store/fa5fcf989ae5fa0d04ae.bin.z": "fa5fcf989ae5fa0d04aea049a467b6469c0ef107da44151ba83ff0788ede03cd",
+    "store/fa8dafa48f3c9716ad44.bin.z": "fa8dafa48f3c9716ad44f4841caa43093adc65a4ee72b0ccc4fc0a83683a531e",
+    "store/faecd450f3e68eb9b7e7.webp": "faecd450f3e68eb9b7e780489944fa9abab0c73be8360c254e6d19daf5fda2cb",
+    "store/fbe160230dffc12b989b.png": "fbe160230dffc12b989b0e224e51609472b6b90edf410b51d1338c54a45cd57c",
+    "store/fbe813b380d879d9e32c.bin.z": "fbe813b380d879d9e32c7247afd0b4270cb664a76ca359132152ad1991b96494",
+    "store/fc00820c6543332cc1d9.bin.z": "fc00820c6543332cc1d920b361078e0b67a7ffce534ef1fa095b583aa35f3301",
+    "store/fc7acacc4e7172595a82.bin.z": "fc7acacc4e7172595a82dfd87e055e0e5c6ad7b1bf74514c1dfb45918c4687a4",
+    "store/fd181cd935e86a386682.webp": "fd181cd935e86a3866822ded15a067269fd0038a4ce5574eb36a856022e8b856",
+    "store/fdbe8d0a7e909dc96027.bin.z": "fdbe8d0a7e909dc960277f37f6144bb3eccea217922fb0f64b0bc67b108d965f",
+    "store/ff1cc1a5956eae270b17.bin.z": "ff1cc1a5956eae270b1753fe3a398686f53ee3d6ba03ad7bfd0798cdf0046b77",
+    "store/ff471b8eaade6443fde8.bin.z": "ff471b8eaade6443fde8c87f97a2becb0d4ac6f0542c20de885ea7b5f0b54698",
+    "store/ff7d544cabeac99bdaba.png": "ff7d544cabeac99bdaba54031e6b542b9ed39a3e0f296e7bce341f2aabf2df48",
+    "store/ff8846acdee37800e897.webp": "ff8846acdee37800e897dc20de70ae31a1360bfae4bc875f6db8379385a23b0a",
+    "weather.scene.json": "d42082c42b2b673f43d3d494dc92022288455b4c791c6498a99c4a1dc8664bd5",
+    "weather_sky.exr": "95a3c7a2f8a8a23d419185111a33e144fbca2931a7a2c1bf962720d721577048"
+   },
+   "from_repo": {}
+  },
+  "ground_today": {
+   "note": "the ground plates the site used before Revision 8 (public/airport, removed from the working copy in the integration): ground.py's colour gate G5 compares the new plates with them",
+   "archive_sha256": "8d528cf3a59062e9c048d20a4b18238f78ce81e628d8dafca32f89d352032f6f",
+   "archive_bytes": 435936,
+   "unpacked_bytes": 434334,
+   "parts": [
+    {
+     "file": "ground_today.tar.xz.00",
+     "sha256": "8d528cf3a59062e9c048d20a4b18238f78ce81e628d8dafca32f89d352032f6f",
+     "bytes": 435936
+    }
+   ],
+   "files": {
+    "ground_inner.webp": "c45a994d4b662134a8586c532ce3ef110e7a237a0082a0539453838e52f36b25",
+    "ground_outer.webp": "b7934539f848380b699d0005a395ea803234a544d5fdaed6cdac833b060703d2"
+   },
+   "from_repo": {}
+  }
+ },
+ "items": [
+  {
+   "id": "study",
+   "group": "study",
+   "script": "blender/study_backdrops.py",
+   "note": "plan row 11, open row 8: b_dash, b_dash-p, b_lab, b_practice, b_exams, b_more; then blender/encode.py in the cloud",
+   "common_args": false,
+   "proofs_arg": false,
+   "args_proof": [
+    "--assets",
+    "{inputs:study}",
+    "--out",
+    "{out}",
+    "--scale",
+    "0.25",
+    "--samples",
+    "48"
+   ],
+   "args_final": [
+    "--assets",
+    "{inputs:study}",
+    "--out",
+    "{out}",
+    "--samples",
+    "1024"
+   ],
+   "inputs": [
+    "study"
+   ],
+   "samples_flag": true,
+   "scripts": [
+    "blender/study_backdrops.py"
+   ],
+   "glb": [],
+   "compare": [
+    "out:*.exr"
+   ],
+   "return": [
+    "*.npy"
+   ],
+   "convert": {
+    "*.npy": "npy"
+   },
+   "cost": {
+    "work_mps": 13300,
+    "factor": 1.5,
+    "overhead_s": 90,
+    "note": "6 backdrops, 13 MP at 1024 samples"
+   }
+  },
+  {
+   "id": "ground",
+   "group": "ground",
+   "script": "blender/r8/ground.py",
+   "common_args": true,
+   "proofs_arg": true,
+   "args_proof": [
+    "--trees",
+    "{repo}/public/field/trees.json",
+    "--today",
+    "{inputs:ground_today}"
+   ],
+   "args_final": [
+    "--trees",
+    "{repo}/public/field/trees.json",
+    "--today",
+    "{inputs:ground_today}"
+   ],
+   "inputs": [
+    "ground_today"
+   ],
+   "samples_flag": true,
+   "scripts": [
+    "blender/r8/ground.py",
+    "blender/r8/common.py",
+    "blender/r8/buildings.py",
+    "blender/r8/proofkit.py",
+    "blender/r8/airport_layout.py",
+    "blender/r8/bgeo.py"
+   ],
+   "glb": [],
+   "compare": [
+    "out:ground_*.png"
+   ],
+   "return": [
+    "ground_*.png",
+    "plates.json",
+    "ground.report.json"
+   ],
+   "convert": {
+    "ground_*.png": "png16"
+   },
+   "cost": {
+    "work_mps": 7800,
+    "factor": 1.2,
+    "overhead_s": 150,
+    "note": "4 plates at 256 samples"
+   },
+   "note": "tree canopy occluders from public/field/trees.json (the script's default public/airport/trees.json moved there in Revision 8); --today: the pre Revision 8 plates for the G5 colour gate (the script stops without them)"
+  },
+  {
+   "id": "horizon",
+   "group": "ground",
+   "script": "blender/r8/horizon.py",
+   "common_args": true,
+   "proofs_arg": false,
+   "args_proof": [],
+   "args_final": [],
+   "inputs": [],
+   "samples_flag": true,
+   "scripts": [
+    "blender/r8/horizon.py",
+    "blender/r8/common.py"
+   ],
+   "glb": [],
+   "compare": [
+    "out:horizon*.png"
+   ],
+   "return": [
+    "horizon_layers.png",
+    "horizon_layers-lite.png",
+    "horizon.png",
+    "horizon-lite.png",
+    "horizon.json",
+    "horizon.report.json"
+   ],
+   "convert": {},
+   "cost": {
+    "work_mps": 800,
+    "factor": 1.5,
+    "overhead_s": 150,
+    "note": "two ring layers at 256 samples, 8.2 M triangles"
+   }
+  },
+  {
+   "id": "tiles",
+   "group": "tiles",
+   "script": "blender/r8/tiles.py",
+   "common_args": true,
+   "proofs_arg": false,
+   "args_proof": [],
+   "args_final": [],
+   "inputs": [],
+   "samples_flag": true,
+   "scripts": [
+    "blender/r8/tiles.py",
+    "blender/r8/common.py"
+   ],
+   "glb": [],
+   "compare": [
+    "out:t_*.png"
+   ],
+   "return": [
+    "t_*.png",
+    "tiles.report.json"
+   ],
+   "convert": {},
+   "cost": {
+    "work_mps": 250,
+    "factor": 3,
+    "overhead_s": 60,
+    "note": "6 tiling materials"
+   }
+  },
+  {
+   "id": "farm",
+   "group": "kit",
+   "script": "blender/r8/farm.py",
+   "common_args": true,
+   "proofs_arg": true,
+   "args_proof": [],
+   "args_final": [],
+   "inputs": [],
+   "samples_flag": true,
+   "scripts": [
+    "blender/r8/farm.py",
+    "blender/r8/common.py",
+    "blender/r8/proofkit.py",
+    "blender/r8/bgeo.py",
+    "blender/r8/nodes_ths.py",
+    "blender/r8/util_ths.py",
+    "blender/r8/gates_ths.py"
+   ],
+   "glb": [
+    "farm.glb",
+    "farm-lite.glb"
+   ],
+   "compare": [
+    "out:farm*.png"
+   ],
+   "return": [
+    "farm.glb",
+    "farm-lite.glb",
+    "farm_ao.png",
+    "farm_grime.png",
+    "farm_night.png",
+    "farm-lite_ao.png",
+    "farm-lite_night.png",
+    "exr/farm_night.exr",
+    "exr/farm-lite_night.exr",
+    "farm.report.json"
+   ],
+   "convert": {},
+   "cost": {
+    "work_mps": 4000,
+    "factor": 3,
+    "overhead_s": 300,
+    "note": "sky visibility 2048 at 512, night 1024 at 1024, lite"
+   }
+  },
+  {
+   "id": "buildings",
+   "group": "kit",
+   "script": "blender/r8/buildings.py",
+   "common_args": true,
+   "proofs_arg": true,
+   "args_proof": [],
+   "args_final": [],
+   "inputs": [],
+   "samples_flag": true,
+   "scripts": [
+    "blender/r8/buildings.py",
+    "blender/r8/common.py",
+    "blender/r8/proofkit.py",
+    "blender/r8/airport_layout.py",
+    "blender/r8/bgeo.py"
+   ],
+   "glb": [
+    "buildings.glb",
+    "buildings-lite.glb"
+   ],
+   "compare": [
+    "out:buildings*.png"
+   ],
+   "return": [
+    "buildings.glb",
+    "buildings-lite.glb",
+    "buildings_ao.png",
+    "buildings_grime.png",
+    "buildings_night.png",
+    "buildings-lite_ao.png",
+    "buildings-lite_night.png",
+    "exr/buildings_night.exr",
+    "exr/buildings-lite_night.exr",
+    "buildings_lamps.json",
+    "buildings.report.json"
+   ],
+   "convert": {},
+   "cost": {
+    "work_mps": 4000,
+    "factor": 3,
+    "overhead_s": 240,
+    "note": "sky visibility 2048 at 512, night 1024 at 1024, lite"
+   }
+  },
+  {
+   "id": "slab",
+   "group": "kit",
+   "script": "blender/r8/slab.py",
+   "common_args": true,
+   "proofs_arg": false,
+   "args_proof": [],
+   "args_final": [],
+   "inputs": [],
+   "samples_flag": true,
+   "scripts": [
+    "blender/r8/slab.py",
+    "blender/r8/common.py"
+   ],
+   "glb": [
+    "slab.glb",
+    "slab-lite.glb"
+   ],
+   "compare": [
+    "out:slab_*.png"
+   ],
+   "return": [
+    "slab.glb",
+    "slab-lite.glb",
+    "slab_*.png",
+    "slab.report.json"
+   ],
+   "convert": {},
+   "cost": {
+    "work_mps": 2200,
+    "factor": 3,
+    "overhead_s": 60,
+    "note": "3 maps at 2048, sky visibility 512 samples"
+   }
+  },
+  {
+   "id": "tunnel",
+   "group": "kit",
+   "script": "blender/r8/tunnel.py",
+   "common_args": true,
+   "proofs_arg": false,
+   "args_proof": [],
+   "args_final": [],
+   "inputs": [],
+   "samples_flag": true,
+   "scripts": [
+    "blender/r8/tunnel.py",
+    "blender/r8/common.py"
+   ],
+   "glb": [
+    "tunnel.glb",
+    "tunnel-lite.glb"
+   ],
+   "compare": [
+    "out:tunnel_lm*.png"
+   ],
+   "return": [
+    "tunnel.glb",
+    "tunnel-lite.glb",
+    "tunnel_lm.png",
+    "tunnel_lm-lite.png",
+    "tunnel_lightmaps.json",
+    "tunnel.report.json"
+   ],
+   "convert": {},
+   "cost": {
+    "work_mps": 1350,
+    "factor": 3,
+    "overhead_s": 120,
+    "note": "full light bake 1024 at 1024 samples"
+   }
+  },
+  {
+   "id": "trees",
+   "group": "kit",
+   "script": "blender/r8/trees.py",
+   "common_args": true,
+   "proofs_arg": true,
+   "args_proof": [],
+   "args_final": [
+    "--no-proofs"
+   ],
+   "inputs": [],
+   "samples_flag": true,
+   "scripts": [
+    "blender/r8/trees.py",
+    "blender/r8/common.py"
+   ],
+   "glb": [
+    "trees.glb",
+    "trees-lite.glb"
+   ],
+   "compare": [
+    "out:leaves_color.png",
+    "out:leaves_normal.png",
+    "out:bark.png",
+    "proofs:sheet_*.png",
+    "proofs:match_*_nm_?.png",
+    "proofs:match_*_mf_?.png"
+   ],
+   "return": [
+    "trees.glb",
+    "trees-lite.glb",
+    "leaves_color.png",
+    "leaves_normal.png",
+    "leaves_color_512.png",
+    "leaves_normal_512.png",
+    "bark.png",
+    "atlas_meta.json",
+    "trees.report.json"
+   ],
+   "convert": {},
+   "cost": {
+    "work_mps": 400,
+    "factor": 2,
+    "overhead_s": 150,
+    "note": "leaf atlas at 256 samples, level match renders; the contact sheets stay cloud proofs"
+   }
+  },
+  {
+   "id": "trainer",
+   "group": "kit",
+   "script": "blender/r8/trainer.py",
+   "common_args": true,
+   "proofs_arg": true,
+   "args_proof": [],
+   "args_final": [],
+   "inputs": [],
+   "samples_flag": true,
+   "scripts": [
+    "blender/r8/trainer.py",
+    "blender/r8/common.py"
+   ],
+   "glb": [
+    "trainer.glb",
+    "trainer-lite.glb"
+   ],
+   "compare": [
+    "out:trainer*.png"
+   ],
+   "return": [
+    "trainer.glb",
+    "trainer-lite.glb",
+    "trainer_*.png",
+    "trainer-lite_*.png",
+    "trainer.report.json"
+   ],
+   "convert": {},
+   "cost": {
+    "work_mps": 5200,
+    "factor": 1.5,
+    "overhead_s": 180,
+    "note": "normal and colour transfers, sky visibility 512, 4 stills at 512"
+   }
+  },
+  {
+   "id": "stills",
+   "group": "stills",
+   "script": "blender/r8/stills.py",
+   "note": "EXR masters only on the PC (the page captures stay in the cloud, which runs stills.py --post)",
+   "common_args": true,
+   "proofs_arg": true,
+   "args_proof": [
+    "--in",
+    "{inputs:stills}"
+   ],
+   "args_final": [
+    "--in",
+    "{inputs:stills}"
+   ],
+   "inputs": [
+    "stills"
+   ],
+   "samples_flag": true,
+   "scripts": [
+    "blender/r8/stills.py",
+    "blender/r8/common.py"
+   ],
+   "glb": [],
+   "compare": [
+    "out:exr/*_proof.exr"
+   ],
+   "return": [
+    "exr/*.exr",
+    "stills.runs.json",
+    "?stills.report.json"
+   ],
+   "convert": {},
+   "cost": {
+    "work_mps": 31000,
+    "factor": 2,
+    "overhead_s": 650,
+    "note": "21 renders, 30.5 MP at 1024 samples"
+   }
+  }
+ ]
+}

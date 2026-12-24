@@ -1,0 +1,855 @@
+{
+ "items": {
+  "tiles": {
+   "fingerprints": {},
+   "means": {
+    "out/t_asphalt_color-lite.png": [
+     0.50002,
+     0.50001,
+     0.50001
+    ],
+    "out/t_asphalt_color.png": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "out/t_asphalt_normal.png": [
+     0.49999,
+     0.5,
+     0.99991
+    ],
+    "out/t_block_color-lite.png": [
+     0.49996,
+     0.49996,
+     0.49998
+    ],
+    "out/t_block_color.png": [
+     0.5,
+     0.5,
+     0.50001
+    ],
+    "out/t_block_normal.png": [
+     0.50001,
+     0.49999,
+     0.9995
+    ],
+    "out/t_concrete_color-lite.png": [
+     0.49999,
+     0.50002,
+     0.49999
+    ],
+    "out/t_concrete_color.png": [
+     0.5,
+     0.49999,
+     0.5
+    ],
+    "out/t_concrete_normal.png": [
+     0.50002,
+     0.5,
+     1.0
+    ],
+    "out/t_grass_color-lite.png": [
+     0.50003,
+     0.50003,
+     0.50001
+    ],
+    "out/t_grass_color.png": [
+     0.50001,
+     0.50003,
+     0.5
+    ],
+    "out/t_grass_normal.png": [
+     0.50001,
+     0.49999,
+     1.0
+    ],
+    "out/t_metal_color-lite.png": [
+     0.50002,
+     0.49999,
+     0.49999
+    ],
+    "out/t_metal_color.png": [
+     0.50001,
+     0.5,
+     0.5
+    ],
+    "out/t_metal_normal.png": [
+     0.49996,
+     0.50012,
+     0.96519
+    ],
+    "out/t_wood_color-lite.png": [
+     0.49997,
+     0.5,
+     0.50001
+    ],
+    "out/t_wood_color.png": [
+     0.49998,
+     0.49996,
+     0.5
+    ],
+    "out/t_wood_normal.png": [
+     0.50001,
+     0.5,
+     0.99867
+    ]
+   },
+   "cloud_proof_seconds": 108.0,
+   "recorded": "2026-12-24 07:05",
+   "cloud_threads": 2
+  },
+  "study": {
+   "fingerprints": {},
+   "means": {
+    "out/b_dash-p.exr": [
+     0.10263,
+     0.10783,
+     0.12908
+    ],
+    "out/b_dash.exr": [
+     0.16302,
+     0.16935,
+     0.18982
+    ],
+    "out/b_exams.exr": [
+     0.18347,
+     0.18556,
+     0.1961
+    ],
+    "out/b_lab.exr": [
+     0.30629,
+     0.39011,
+     0.41773
+    ],
+    "out/b_more.exr": [
+     0.20514,
+     0.21658,
+     0.2318
+    ],
+    "out/b_practice.exr": [
+     0.11332,
+     0.13031,
+     0.15963
+    ]
+   },
+   "cloud_proof_seconds": 82.1,
+   "recorded": "2026-12-24 07:02",
+   "cloud_threads": 2
+  },
+  "horizon": {
+   "fingerprints": {},
+   "means": {
+    "out/horizon-lite.png": [
+     0.11349,
+     0.11536,
+     0.10295
+    ],
+    "out/horizon.png": [
+     0.09566,
+     0.09758,
+     0.08513
+    ],
+    "out/horizon_layers-lite.png": [
+     0.24707,
+     0.25156,
+     0.22608
+    ],
+    "out/horizon_layers.png": [
+     0.20075,
+     0.20511,
+     0.18054
+    ]
+   },
+   "cloud_proof_seconds": 54.0,
+   "recorded": "2026-12-24 07:03",
+   "cloud_threads": 2
+  },
+  "farm": {
+   "fingerprints": {
+    "farm.glb": {
+     "nodes": 47,
+     "verts": 155062,
+     "tris": 100030,
+     "min": [
+      -133.56,
+      -0.051,
+      -84.043
+     ],
+     "max": [
+      133.56,
+      20.06,
+      84.039
+     ],
+     "hash": "20687ddb8125ef81"
+    },
+    "farm-lite.glb": {
+     "nodes": 47,
+     "verts": 61744,
+     "tris": 39349,
+     "min": [
+      -133.56,
+      -0.051,
+      -84.05
+     ],
+     "max": [
+      133.56,
+      20.06,
+      84.045
+     ],
+     "hash": "1c68cc9721176d5a"
+    }
+   },
+   "means": {
+    "out/farm-lite_ao.png": [
+     0.59328,
+     0.59328,
+     0.59328
+    ],
+    "out/farm-lite_night.png": [
+     0.00168,
+     0.00168,
+     0.00168
+    ],
+    "out/farm_ao.png": [
+     0.59327,
+     0.59327,
+     0.59327
+    ],
+    "out/farm_grime.png": [
+     0.26256,
+     0.26256,
+     0.26256
+    ],
+    "out/farm_night.png": [
+     0.00165,
+     0.00165,
+     0.00165
+    ]
+   },
+   "cloud_proof_seconds": 1298.4,
+   "recorded": "2026-12-24 07:27",
+   "cloud_threads": 2
+  },
+  "buildings": {
+   "fingerprints": {
+    "buildings.glb": {
+     "nodes": 34,
+     "verts": 46187,
+     "tris": 29961,
+     "min": [
+      -1238.38,
+      -0.017,
+      -423.06
+     ],
+     "max": [
+      1177.42,
+      27.0,
+      567.125
+     ],
+     "hash": "a739562f52de157a"
+    },
+    "buildings-lite.glb": {
+     "nodes": 27,
+     "verts": 10835,
+     "tris": 6865,
+     "min": [
+      -1238.36,
+      -0.007,
+      -423.06
+     ],
+     "max": [
+      1177.4,
+      24.55,
+      567.125
+     ],
+     "hash": "3d33378a315a335e"
+    }
+   },
+   "means": {
+    "out/buildings-lite_ao.png": [
+     0.59627,
+     0.59627,
+     0.59627
+    ],
+    "out/buildings-lite_night.png": [
+     0.00568,
+     0.00568,
+     0.00568
+    ],
+    "out/buildings_ao.png": [
+     0.5261,
+     0.5261,
+     0.5261
+    ],
+    "out/buildings_grime.png": [
+     0.12074,
+     0.12074,
+     0.12074
+    ],
+    "out/buildings_night.png": [
+     0.00496,
+     0.00496,
+     0.00496
+    ]
+   },
+   "cloud_proof_seconds": 728.2,
+   "recorded": "2026-12-24 07:39",
+   "cloud_threads": 2
+  },
+  "slab": {
+   "fingerprints": {
+    "slab.glb": {
+     "nodes": 1,
+     "verts": 1131,
+     "tris": 878,
+     "min": [
+      -1.6,
+      0.0,
+      -1.6
+     ],
+     "max": [
+      1.6,
+      0.126,
+      1.6
+     ],
+     "hash": "6f2b07961257d3e0"
+    },
+    "slab-lite.glb": {
+     "nodes": 1,
+     "verts": 1131,
+     "tris": 878,
+     "min": [
+      -1.6,
+      0.0,
+      -1.6
+     ],
+     "max": [
+      1.6,
+      0.126,
+      1.6
+     ],
+     "hash": "6f2b07961257d3e0"
+    }
+   },
+   "means": {
+    "out/slab_color-lite.png": [
+     0.58075,
+     0.56595,
+     0.53618
+    ],
+    "out/slab_color.png": [
+     0.58074,
+     0.56597,
+     0.53618
+    ],
+    "out/slab_normal-lite.png": [
+     0.49911,
+     0.49953,
+     0.99875
+    ],
+    "out/slab_normal.png": [
+     0.49915,
+     0.49953,
+     0.99905
+    ],
+    "out/slab_orm-lite.png": [
+     0.92468,
+     0.83846,
+     0.01364
+    ],
+    "out/slab_orm.png": [
+     0.92479,
+     0.83827,
+     0.01364
+    ]
+   },
+   "cloud_proof_seconds": 260.1,
+   "recorded": "2026-12-24 07:43",
+   "cloud_threads": 2
+  },
+  "tunnel": {
+   "fingerprints": {
+    "tunnel.glb": {
+     "nodes": 3,
+     "verts": 8886,
+     "tris": 4630,
+     "min": [
+      -12.75,
+      -4.0,
+      -5.1
+     ],
+     "max": [
+      14.0,
+      4.0,
+      4.8
+     ],
+     "hash": "cd0aa5ea736c2829"
+    },
+    "tunnel-lite.glb": {
+     "nodes": 3,
+     "verts": 4454,
+     "tris": 2302,
+     "min": [
+      -12.75,
+      -4.0,
+      -5.1
+     ],
+     "max": [
+      14.0,
+      4.0,
+      4.8
+     ],
+     "hash": "013fdd45aaa93b14"
+    }
+   },
+   "means": {
+    "out/tunnel_lm-lite.png": [
+     0.3004,
+     0.30952,
+     0.31811
+    ],
+    "out/tunnel_lm.png": [
+     0.26507,
+     0.27261,
+     0.27979
+    ]
+   },
+   "cloud_proof_seconds": 218.1,
+   "recorded": "2026-12-24 07:47",
+   "cloud_threads": 2
+  },
+  "trees": {
+   "fingerprints": {
+    "trees.glb": {
+     "nodes": 12,
+     "verts": 23541,
+     "tris": 18350,
+     "min": [
+      -8.262,
+      -0.049,
+      -7.941
+     ],
+     "max": [
+      7.103,
+      17.626,
+      7.373
+     ],
+     "hash": "573a59020148b9ee"
+    },
+    "trees-lite.glb": {
+     "nodes": 8,
+     "verts": 5180,
+     "tris": 3516,
+     "min": [
+      -8.035,
+      -0.031,
+      -7.941
+     ],
+     "max": [
+      7.103,
+      17.626,
+      7.373
+     ],
+     "hash": "5aee29b15199971d"
+    }
+   },
+   "means": {
+    "out/leaves_color.png": [
+     0.26965,
+     0.33285,
+     0.19224
+    ],
+    "out/leaves_normal.png": [
+     0.49874,
+     0.4857,
+     0.95298
+    ],
+    "out/bark.png": [
+     0.28997,
+     0.26686,
+     0.24284
+    ],
+    "proofs/sheet_ash.png": [
+     0.47573,
+     0.49152,
+     0.44111
+    ],
+    "proofs/sheet_oak.png": [
+     0.49835,
+     0.51003,
+     0.4682
+    ],
+    "proofs/sheet_pine.png": [
+     0.47166,
+     0.48173,
+     0.43859
+    ],
+    "proofs/sheet_scrub.png": [
+     0.54972,
+     0.55071,
+     0.51534
+    ],
+    "proofs/match_ash_nm_0.png": [
+     0.43847,
+     0.44659,
+     0.41907
+    ],
+    "proofs/match_ash_nm_1.png": [
+     0.40602,
+     0.41381,
+     0.40587
+    ],
+    "proofs/match_ash_nm_2.png": [
+     0.44249,
+     0.45105,
+     0.42905
+    ],
+    "proofs/match_oak_nm_0.png": [
+     0.42045,
+     0.43012,
+     0.40185
+    ],
+    "proofs/match_oak_nm_1.png": [
+     0.38285,
+     0.39094,
+     0.38112
+    ],
+    "proofs/match_oak_nm_2.png": [
+     0.37879,
+     0.39307,
+     0.36199
+    ],
+    "proofs/match_pine_nm_0.png": [
+     0.46572,
+     0.46924,
+     0.45874
+    ],
+    "proofs/match_pine_nm_1.png": [
+     0.44695,
+     0.45094,
+     0.44926
+    ],
+    "proofs/match_pine_nm_2.png": [
+     0.4691,
+     0.4736,
+     0.46574
+    ],
+    "proofs/match_scrub_nm_0.png": [
+     0.44191,
+     0.44579,
+     0.43081
+    ],
+    "proofs/match_scrub_nm_1.png": [
+     0.42657,
+     0.42952,
+     0.42257
+    ],
+    "proofs/match_scrub_nm_2.png": [
+     0.41936,
+     0.42547,
+     0.40748
+    ],
+    "proofs/match_ash_mf_0.png": [
+     0.46759,
+     0.47543,
+     0.44748
+    ],
+    "proofs/match_ash_mf_1.png": [
+     0.43633,
+     0.44372,
+     0.4349
+    ],
+    "proofs/match_ash_mf_2.png": [
+     0.47104,
+     0.47892,
+     0.45663
+    ],
+    "proofs/match_oak_mf_0.png": [
+     0.44764,
+     0.45646,
+     0.42958
+    ],
+    "proofs/match_oak_mf_1.png": [
+     0.41752,
+     0.42556,
+     0.41405
+    ],
+    "proofs/match_oak_mf_2.png": [
+     0.42045,
+     0.43357,
+     0.40122
+    ],
+    "proofs/match_pine_mf_0.png": [
+     0.49406,
+     0.49716,
+     0.48659
+    ],
+    "proofs/match_pine_mf_1.png": [
+     0.47545,
+     0.47924,
+     0.47737
+    ],
+    "proofs/match_pine_mf_2.png": [
+     0.49488,
+     0.49876,
+     0.4913
+    ],
+    "proofs/match_scrub_mf_0.png": [
+     0.50528,
+     0.50708,
+     0.49868
+    ],
+    "proofs/match_scrub_mf_1.png": [
+     0.49907,
+     0.50025,
+     0.49576
+    ],
+    "proofs/match_scrub_mf_2.png": [
+     0.49547,
+     0.49826,
+     0.48826
+    ]
+   },
+   "cloud_proof_seconds": 880.2,
+   "recorded": "2026-12-24 08:01",
+   "cloud_threads": 2
+  },
+  "trainer": {
+   "fingerprints": {
+    "trainer.glb": {
+     "nodes": 3,
+     "verts": 32949,
+     "tris": 50818,
+     "min": [
+      -5.506,
+      -0.166,
+      -3.634
+     ],
+     "max": [
+      5.506,
+      2.823,
+      4.347
+     ],
+     "hash": "3c34d029849c61b9"
+    },
+    "trainer-lite.glb": {
+     "nodes": 3,
+     "verts": 8038,
+     "tris": 10519,
+     "min": [
+      -5.506,
+      -0.166,
+      -3.634
+     ],
+     "max": [
+      5.506,
+      2.823,
+      4.347
+     ],
+     "hash": "ebb476eb33cf41f8"
+    }
+   },
+   "means": {
+    "out/trainer-lite_color.png": [
+     0.66416,
+     0.66161,
+     0.65578
+    ],
+    "out/trainer-lite_normal.png": [
+     0.49917,
+     0.49927,
+     0.94449
+    ],
+    "out/trainer-lite_orm.png": [
+     0.68643,
+     0.29589,
+     0.01814
+    ],
+    "out/trainer_color.png": [
+     0.59645,
+     0.59408,
+     0.58785
+    ],
+    "out/trainer_normal.png": [
+     0.50037,
+     0.50061,
+     0.99322
+    ],
+    "out/trainer_orm.png": [
+     0.57516,
+     0.31057,
+     0.01413
+    ]
+   },
+   "cloud_proof_seconds": 316.1,
+   "recorded": "2026-12-24 08:07",
+   "cloud_threads": 2
+  },
+  "ground": {
+   "fingerprints": {},
+   "means": {
+    "out/ground_apron.png": [
+     0.57505,
+     0.57314,
+     0.55756
+    ],
+    "out/ground_inner.png": [
+     0.35948,
+     0.38131,
+     0.27485
+    ],
+    "out/ground_outer.png": [
+     0.37401,
+     0.38636,
+     0.28063
+    ],
+    "out/ground_site.png": [
+     0.34423,
+     0.35572,
+     0.26978
+    ]
+   },
+   "cloud_proof_seconds": 196.1,
+   "recorded": "2026-12-24 08:26",
+   "cloud_threads": 2
+  },
+  "stills": {
+   "fingerprints": {},
+   "means": {
+    "out/exr/airport_poster-p_proof.exr": [
+     0.46885,
+     0.45906,
+     0.45606
+    ],
+    "out/exr/airport_poster_proof.exr": [
+     0.45271,
+     0.44872,
+     0.45386
+    ],
+    "out/exr/airport_ref_proof.exr": [
+     0.45331,
+     0.44927,
+     0.45435
+    ],
+    "out/exr/asset_poster-p_proof.exr": [
+     0.76519,
+     0.73764,
+     0.69756
+    ],
+    "out/exr/asset_poster_proof.exr": [
+     0.77553,
+     0.7446,
+     0.71527
+    ],
+    "out/exr/asset_ref_proof.exr": [
+     0.77607,
+     0.74501,
+     0.71564
+    ],
+    "out/exr/drone-lab_poster-p_proof.exr": [
+     0.20592,
+     0.19385,
+     0.19371
+    ],
+    "out/exr/drone-lab_poster_proof.exr": [
+     0.21134,
+     0.19771,
+     0.19435
+    ],
+    "out/exr/drone-lab_ref_proof.exr": [
+     0.20991,
+     0.19615,
+     0.19188
+    ],
+    "out/exr/operations_poster-p_proof.exr": [
+     0.3352,
+     0.33417,
+     0.32345
+    ],
+    "out/exr/operations_poster_proof.exr": [
+     0.50516,
+     0.50751,
+     0.49883
+    ],
+    "out/exr/operations_ref_proof.exr": [
+     0.30591,
+     0.31073,
+     0.30341
+    ],
+    "out/exr/performance_poster-p_proof.exr": [
+     0.38541,
+     0.34274,
+     0.24519
+    ],
+    "out/exr/performance_poster_proof.exr": [
+     0.55699,
+     0.49919,
+     0.35528
+    ],
+    "out/exr/performance_ref_proof.exr": [
+     0.5574,
+     0.49951,
+     0.35561
+    ],
+    "out/exr/rules_poster-p_proof.exr": [
+     0.40485,
+     0.36889,
+     0.28214
+    ],
+    "out/exr/rules_poster_proof.exr": [
+     0.5575,
+     0.50969,
+     0.38557
+    ],
+    "out/exr/rules_ref_proof.exr": [
+     0.5577,
+     0.50983,
+     0.38568
+    ],
+    "out/exr/weather_poster-p_proof.exr": [
+     0.16269,
+     0.17628,
+     0.12954
+    ],
+    "out/exr/weather_poster_proof.exr": [
+     0.16074,
+     0.17288,
+     0.12849
+    ],
+    "out/exr/weather_ref_proof.exr": [
+     0.16108,
+     0.17316,
+     0.12874
+    ]
+   },
+   "cloud_proof_seconds": 226.1,
+   "recorded": "2026-12-24 08:29",
+   "cloud_threads": 2
+  }
+ },
+ "scripts": {
+  "blender/r8/airport_layout.py": "5127ca19174a055134a3e68d2a83939063ab86aec9ba91226f3d9bddd2bbf7c2",
+  "blender/r8/bgeo.py": "44203b79c0c63270c7de277ba6607cce8e739239f5282be556b33635a1351027",
+  "blender/r8/buildings.py": "a5cf85c5ec351b9c01784fc50576a8e576ec3089835ea8a08ce47e04703ac6e6",
+  "blender/r8/common.py": "19a8f648e8a69fb98c44832f20254c376be2be8a85b6a2c56d72f08d67f81a35",
+  "blender/r8/farm.py": "6d031898f6cc05d64b8edaf6ae71a09589679573b44276f2a1923f55e181e998",
+  "blender/r8/gates_ths.py": "48f7c606575348aae6ae9ffd34aed1b2b9af8fc5a4d36cf439b461887eeb113b",
+  "blender/r8/ground.py": "996042820010b63857548892ca0b57276aa3f537b199acd5820c50d7ec7a70db",
+  "blender/r8/horizon.py": "2825b0f36ec61560604d9fbcd34e82b18b32c689de49edbf3f35edc90bcbc0b7",
+  "blender/r8/nodes_ths.py": "1e62ec5afb5942442d296249d8f491841568a2996d07c392fed29d3e6da439ab",
+  "blender/r8/proofkit.py": "3b8b1dd0e26765f70338ba2059a788d521122c32587f1887a5984e1f8599473c",
+  "blender/r8/slab.py": "fdc8e516f51418d14c67ad85e5571a0290349423fe0e3fea3a16039093d0f646",
+  "blender/r8/stills.py": "7edd5f7d72f3f8c785d287ac159c7a5935aa6f1a3ddb2a40af2f18b86347693d",
+  "blender/r8/tiles.py": "f9f8665b7a981ab9697ef80b2e4dc9849fd5c2df55bac311c224cef765ed15fe",
+  "blender/r8/trainer.py": "3aeb70d8a229eec860b400a69b366843739e1296e13b0cd5bf0e43b8abcad83b",
+  "blender/r8/trees.py": "ae516012ca237daa845e20aec7657821c1965cf4fc05b0c7e548c1785b60e15f",
+  "blender/r8/tunnel.py": "4836996d60cd35fce0157a8155b648df1cd5a98fd3c2510b4e126e358e4bd820",
+  "blender/r8/util_ths.py": "34a57116ef8b58f201261bb99cc5565e965e4a9b4b0ba9ce406d4288d1998d7d",
+  "blender/study_backdrops.py": "50f26e80c0a6d6975c816f262a94d77e91e00cd294cc5258a6eef7ff317e82c0",
+  "r8/run.py": "f8de1c70c02c09c0a87a2fe44249d6107e760526c3a7f013c098ab33081b086a"
+ },
+ "repo_inputs": {
+  "public/field/trees.json": "a6fa8199f0090749dba02fe9f4d1722dd290aac9ce7f2bdd0b0971f0b535509c",
+  "public/scene1/pad_night.hdr": "2830dd02b72d178ddaa8579866f44eddaa56ceb875a5da9411db54471b3785d7"
+ }
+}
